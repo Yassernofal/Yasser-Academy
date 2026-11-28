@@ -1,253 +1,176 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Review 1: المراجعة الشاملة – أولى ثانوي | أكاديمية مستر ياسر نوفل</title>
+  <title>Review 1: Units 1-3 | Mr. Yasser Nofal Academy</title>
+
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=El+Messiri:wght@500;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'El Messiri', serif; background: #f0f4fa; padding-top: 78px; }
-    .navbar-custom { background: rgba(10, 31, 68, 0.95) !important; padding: 14px 0; z-index: 1050; }
-    .navbar-brand .brand-name { font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.4rem; color: #f7e05e; }
-    .navbar-brand .brand-name span { color: #ffb347; }
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
-    .hero-unit { background: linear-gradient(135deg, #0a1f44, #1a3a6e); color: #fff; padding: 60px 20px; border-radius: 0 0 40px 40px; margin-bottom: 40px; text-align: center;}
-    .hero-unit .unit-badge { display: inline-block; background: #f7e05e; color: #0a1f44; padding: 6px 18px; border-radius: 20px; font-weight: 800; font-family: 'Cinzel', serif; margin-bottom: 15px; }
-    .hero-unit h1 { font-family: 'Playfair Display', serif; font-style: italic; font-size: 2.5rem; margin-bottom: 10px; direction: ltr; }
-    .hero-unit .arabic-title { font-size: 1.2rem; color: #b0c4de; }
-
-    .layout-wrapper { display: grid; grid-template-columns: 1fr; gap: 30px; max-width: 900px; margin: 0 auto; padding: 0 20px; }
-
-    .quiz-section { background: #fff; border-radius: 20px; padding: 40px; margin-bottom: 25px; box-shadow: 0 6px 20px rgba(0,0,0,0.06); border-top: 5px solid #f7b731; }
-    .question-box { background: #f8f9fa; border-radius: 15px; padding: 25px; margin: 20px 0; border: 2px solid #e9ecef; }
-    .question-box .q-text { font-weight: 700; color: #0a1f44; font-size: 1.1rem; margin-bottom: 15px; direction: ltr; text-align: left; }
-    .question-box .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; direction: ltr; }
-    .question-box .option { background: #fff; border-radius: 10px; padding: 12px 18px; cursor: pointer; transition: 0.3s; border: 2px solid #e9ecef; direction: ltr; text-align: left; font-weight: 500; }
-    .question-box .option:hover { background: #e9ecef; border-color: #f7b731; }
-    .question-box .option.correct { background: #d4edda; border-color: #28a745; color: #155724; font-weight: bold; }
-    .question-box .option.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
-
-    .score-board { background: #0a1f44; color: #f7e05e; padding: 20px; border-radius: 15px; text-align: center; margin-bottom: 30px; display: none; }
-    .score-board h3 { margin: 0; font-weight: 800; font-size: 1.5rem; }
-
-    .btn-lesson { background: #0a1f44; color: #f7e05e; padding: 12px 30px; border-radius: 50px; font-weight: 700; text-decoration: none; display: inline-block; transition: 0.3s; border: none; margin: 5px; }
-    .btn-lesson:hover { background: #f7b731; color: #0a1f44; text-decoration: none; }
-    .btn-lesson.gold { background: #f7e05e; color: #0a1f44; }
-
-    .nav-buttons { display: flex; justify-content: space-between; margin-top: 40px; flex-wrap: wrap; gap: 15px; }
-
-    @media (max-width: 768px) {
-      .hero-unit h1 { font-size: 1.8rem; }
-      .question-box .options { grid-template-columns: 1fr; }
+  <script type="importmap">
+  {
+    "imports": {
+      "firebase/app": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js",
+      "firebase/auth": "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js",
+      "firebase/database": "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js"
     }
+  }
+  </script>
+
+  <style>
+    body { font-family: 'El Messiri', sans-serif; background: #f0f4fa; padding-bottom: 50px; }
+    .navbar-custom { background: #0a1f44; padding: 14px 0; }
+    .unit-header { background: linear-gradient(135deg, #198754, #20c997); color: #fff; padding: 40px 30px; border-radius: 24px; margin-bottom: 30px; text-align: center; }
+    .unit-header h1 { color: #fff; font-weight: 700; }
+    .section-card { background: #fff; border-radius: 18px; padding: 30px; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border-left: 5px solid #198754; }
+    .btn-start-exam { background: #20c997; color: #fff; font-weight: 700; font-size: 1.2rem; border-radius: 50px; padding: 15px 40px; border: none; width: 100%; transition: 0.3s; }
+    .btn-start-exam:hover { background: #198754; transform: scale(1.02); }
+    .q-card { background: #fff; border-radius: 18px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    .option-btn { display: block; width: 100%; text-align: left; padding: 15px 20px; margin-bottom: 10px; border: 2px solid #e9ecef; border-radius: 12px; background: #fff; cursor: pointer; }
+    .option-btn.selected { border-color: #198754; background: #d1e7dd; font-weight: 700; }
   </style>
 </head>
 <body>
 
-  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
+  <nav class="navbar navbar-dark navbar-custom">
     <div class="container">
-      <a class="navbar-brand" href="/index.html">
-        <span class="brand-name">Mr. <span>Yasser</span> Nofal</span>
-      </a>
+      <a class="navbar-brand text-warning fw-bold" href="../../index.html">Mr. Yasser Nofal</a>
       <div class="ms-auto">
-        <a href="/lessons.html" style="color:#f7e05e; text-decoration:none; font-weight:600;">← كل الوحدات</a>
+        <a class="nav-link text-white d-inline" href="../../lessons.html">Lessons</a>
       </div>
     </div>
   </nav>
 
-  <div class="hero-unit">
-    <span class="unit-badge">REVIEW 1</span>
-    <h1>Units 1 - 3 Review</h1>
-    <p class="arabic-title">المراجعة الشاملة على الوحدات 1-3</p>
+  <div class="container mt-4" style="max-width: 900px;">
+    
+    <div id="lessonContainer">
+      <div class="unit-header">
+        <h1>Review 1: Units 1-3</h1>
+        <p class="mb-0">Comprehensive Exam based on the Ministry Book and Assessments</p>
+      </div>
+
+      <div class="section-card text-center">
+        <h4 class="mb-4">استعد لمراجعة شاملة على الوحدات الثلاثة الأولى</h4>
+        <p class="text-muted mb-4">هذا الامتحان مبني على تدريبات كتاب الوزارة وكتاب التقييمات، ويشمل القواعد، الكلمات، القراءة، والترجمة.</p>
+        <button class="btn-start-exam" onclick="startExam()">
+          <i class="fas fa-play-circle"></i> Start Review Exam
+        </button>
+      </div>
+    </div>
+
+    <div id="examContainer" style="display: none;">
+      <div class="d-flex justify-content-between mb-4">
+        <h2 style="color: #198754; font-weight: 700;">Review 1 Exam</h2>
+        <div class="badge bg-danger fs-5 p-2" id="examTimer">60:00</div>
+      </div>
+      <div id="examQuestionsWrapper"></div>
+      <div class="d-flex gap-2 mt-4">
+        <button class="btn btn-secondary w-50" onclick="prevQuestion()" id="prevBtn">Previous</button>
+        <button class="btn btn-primary w-50" onclick="nextQuestion()" id="nextBtn">Next</button>
+      </div>
+      <button class="btn btn-success w-100 mt-3" onclick="finishExam()" id="finishBtn" style="display: none;">Finish & Submit Exam</button>
+    </div>
+
+    <div id="resultsContainer" style="display: none;">
+      <div class="section-card text-center" id="pdfContent">
+        <h2 style="color: #198754; font-weight: 700;">Final Result</h2>
+        <div style="font-size: 4rem; color: #198754; font-weight: 700;" id="scoreDisplay">0%</div>
+        <p style="font-size: 1.2rem;" id="gradeDisplay">Evaluating...</p>
+        <div class="d-flex justify-content-center gap-2 mt-3">
+          <button class="btn btn-primary" onclick="location.reload()">Retake</button>
+          <button class="btn btn-danger" onclick="downloadPDF()"><i class="fas fa-file-pdf"></i> PDF</button>
+        </div>
+        <div id="answersReview" class="text-start mt-4"></div>
+      </div>
+    </div>
   </div>
 
-  <div class="layout-wrapper">
-    <main>
+  <script type="module">
+    import { auth, database } from '../../firebase-config.js';
+    import { ExamEngine } from '../../assets/js/exam-engine.js';
+    import { getQuestionsFromBank, saveExamResult } from '../../assets/js/exam-storage.js';
+    import { onAuthStateChanged } from "firebase/auth";
+    import { ref, get } from "firebase/database";
 
-      <!-- Score Board -->
-      <div class="score-board" id="scoreBoard">
-        <h3>نتيجتك: <span id="score">0</span> من <span id="total">0</span></h3>
-        <p class="mb-0 mt-2" style="color: #fff; font-size: 1rem;">عاش جداً! كمل كده عشان تضمن الدرجة النهائية في الامتحان. 💪</p>
-      </div>
+    let examEngine = null;
+    let currentUser = null;
 
-      <div class="quiz-section" id="quiz">
-        <h3 style="color: #0a1f44; font-weight: 800; margin-bottom: 20px;">📝 اختبر مستواك في الترم الأول</h3>
-        <p style="direction: rtl; text-align: right; color: #555; margin-bottom: 30px;">جاوب على الـ 10 أسئلة دول، وفي الآخر هتظهرلك نتيجتك. (الامتحان بيغطي القواعد والكلمات من الوحدات 1 لـ 3).</p>
+    onAuthStateChanged(auth, (user) => { currentUser = user; });
 
-        <!-- Q1 -->
-        <div class="question-box">
-          <div class="q-text">1. The ancient Egyptians used hieroglyphs to ________ history.</div>
-          <div class="options">
-            <div class="option" onclick="checkAnswer(this, false, 1)">a) destroy</div>
-            <div class="option" onclick="checkAnswer(this, true, 1)">b) record</div>
-            <div class="option" onclick="checkAnswer(this, false, 1)">c) forget</div>
-            <div class="option" onclick="checkAnswer(this, false, 1)">d) hide</div>
-          </div>
-        </div>
-
-        <!-- Q2 -->
-        <div class="question-box">
-          <div class="q-text">2. While I ________ home, I saw a shooting star.</div>
-          <div class="options">
-            <div class="option" onclick="checkAnswer(this, false, 2)">a) walk</div>
-            <div class="option" onclick="checkAnswer(this, false, 2)">b) walked</div>
-            <div class="option" onclick="checkAnswer(this, true, 2)">c) was walking</div>
-            <div class="option" onclick="checkAnswer(this, false, 2)">d) were walking</div>
-          </div>
-        </div>
-
-        <!-- Q3 -->
-        <div class="question-box">
-          <div class="q-text">3. In some countries, you ________ wear a seatbelt in the car. It's the law.</div>
-          <div class="options">
-            <div class="option" onclick="checkAnswer(this, false, 3)">a) must</div>
-            <div class="option" onclick="checkAnswer(this, true, 3)">b) have to</div>
-            <div class="option" onclick="checkAnswer(this, false, 3)">c) don't have to</div>
-            <div class="option" onclick="checkAnswer(this, false, 3)">d) mustn't</div>
-          </div>
-        </div>
-
-        <!-- Q4 -->
-        <div class="question-box">
-          <div class="q-text">4. You ________ tell anyone my secret. It's very important.</div>
-          <div class="options">
-            <div class="option" onclick="checkAnswer(this, true, 4)">a) mustn't</div>
-            <div class="option" onclick="checkAnswer(this, false, 4)">b) don't have to</div>
-            <div class="option" onclick="checkAnswer(this, false, 4)">c) have to</div>
-            <div class="option" onclick="checkAnswer(this, false, 4)">d) must</div>
-          </div>
-        </div>
-
-        <!-- Q5 -->
-        <div class="question-box">
-          <div class="q-text">5. If you ________ the news, you will avoid spreading fake information.</div>
-          <div class="options">
-            <div class="option" onclick="checkAnswer(this, true, 5)">a) verify</div>
-            <div class="option" onclick="checkAnswer(this, false, 5)">b) verified</div>
-            <div class="option" onclick="checkAnswer(this, false, 5)">c) will verify</div>
-            <div class="option" onclick="checkAnswer(this, false, 5)">d) verifying</div>
-          </div>
-        </div>
-
-        <!-- Q6 -->
-        <div class="question-box">
-          <div class="q-text">6. Kindness is not a sign of weakness; it is a sign of ________ intelligence.</div>
-          <div class="options">
-            <div class="option" onclick="checkAnswer(this, false, 6)">a) emotional</div>
-            <div class="option" onclick="checkAnswer(this, true, 6)">b) emotional (صح)</div>
-            <div class="option" onclick="checkAnswer(this, false, 6)">c) physical</div>
-            <div class="option" onclick="checkAnswer(this, false, 6)">d) artificial</div>
-          </div>
-        </div>
-
-        <!-- Q7 -->
-        <div class="question-box">
-          <div class="q-text">7. If I ________ you, I wouldn't trust that website.</div>
-          <div class="options">
-            <div class="option" onclick="checkAnswer(this, false, 7)">a) am</div>
-            <div class="option" onclick="checkAnswer(this, false, 7)">b) was</div>
-            <div class="option" onclick="checkAnswer(this, true, 7)">c) were</div>
-            <div class="option" onclick="checkAnswer(this, false, 7)">d) be</div>
-          </div>
-        </div>
-
-        <!-- Q8 -->
-        <div class="question-box">
-          <div class="q-text">8. Fake news can cause ________, damage reputations, and influence elections.</div>
-          <div class="options">
-            <div class="option" onclick="checkAnswer(this, true, 8)">a) panic</div>
-            <div class="option" onclick="checkAnswer(this, false, 8)">b) peace</div>
-            <div class="option" onclick="checkAnswer(this, false, 8)">c) harmony</div>
-            <div class="option" onclick="checkAnswer(this, false, 8)">d) success</div>
-          </div>
-        </div>
-
-        <!-- Q9 -->
-        <div class="question-box">
-          <div class="q-text">9. ________ you help others, you feel better about yourself.</div>
-          <div class="options">
-            <div class="option" onclick="checkAnswer(this, false, 9)">a) If</div>
-            <div class="option" onclick="checkAnswer(this, true, 9)">b) When (أو If)</div>
-            <div class="option" onclick="checkAnswer(this, false, 9)">c) Although</div>
-            <div class="option" onclick="checkAnswer(this, false, 9)">d) Because</div>
-          </div>
-        </div>
-
-        <!-- Q10 -->
-        <div class="question-box">
-          <div class="q-text">10. He ________ TV when the phone rang.</div>
-          <div class="options">
-            <div class="option" onclick="checkAnswer(this, false, 10)">a) watched</div>
-            <div class="option" onclick="checkAnswer(this, true, 10)">b) was watching</div>
-            <div class="option" onclick="checkAnswer(this, false, 10)">c) watches</div>
-            <div class="option" onclick="checkAnswer(this, false, 10)">d) is watching</div>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="nav-buttons">
-        <a href="/lessons.html" class="btn-lesson gold">🏠 رجوع للدروس</a>
-        <a href="/lessons/sec1/unit1.html" class="btn-lesson">مراجعة الوحدة الأولى</a>
-      </div>
-
-    </main>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    let score = 0;
-    let answeredQuestions = new Set(); // عشان نمنع تكرار الإجابة على نفس السؤال
-    const totalQuestions = 10;
-
-    function checkAnswer(element, isCorrect, questionNumber) {
-      // لو الطالب جاوب على السؤال ده قبل كده، منعملش حاجة
-      if (answeredQuestions.has(questionNumber)) return;
+    window.startExam = async function() {
+      if (!currentUser) { alert('⚠️ يرجى تسجيل الدخول أولاً.'); window.location.href = '../../login.html'; return; }
       
-      answeredQuestions.add(questionNumber);
-      const parent = element.parentElement;
+      const btn = document.querySelector('.btn-start-exam'); const originalText = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Checking...'; btn.disabled = true;
 
-      // إزالة أي ألوان قديمة
-      Array.from(parent.children).forEach(child => {
-        child.classList.remove('correct', 'wrong');
+      try {
+        let isAllowed = false;
+        const adminSnap = await get(ref(database, `users/${currentUser.uid}`));
+        if (adminSnap.exists() && adminSnap.val().role === 'admin') { isAllowed = true; }
+        if (!isAllowed) {
+          const studentSnap = await get(ref(database, `students/${currentUser.uid}`));
+          if (studentSnap.exists()) { const data = studentSnap.val(); if (data.subscription === 'active') { isAllowed = true; } }
+        }
+
+        if (!isAllowed) { alert('🔒 هذا المحتوى مخصص للمشتركين فقط.'); btn.innerHTML = originalText; btn.disabled = false; return; }
+
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading Questions...';
+        const questions = await getQuestionsFromBank('sec1', 'review1');
+        
+        if (questions.length === 0) { alert('لا توجد أسئلة. تأكد من استيرادها.'); btn.innerHTML = originalText; btn.disabled = false; return; }
+
+        examEngine = new ExamEngine({ title: 'Review 1', duration: 60, questionCount: questions.length }, questions, {
+          shuffleQuestions: true, shuffleOptions: true,
+          onTick: (time) => { document.getElementById('examTimer').innerText = examEngine.formatTime(time); },
+          onFinish: (result) => { displayResults(result); }
+        });
+
+        document.getElementById('lessonContainer').style.display = 'none'; document.getElementById('examContainer').style.display = 'block';
+        examEngine.start(); renderQuestion();
+      } catch (error) { console.error(error); alert('حدث خطأ.'); btn.innerHTML = originalText; btn.disabled = false; }
+    };
+
+    function renderQuestion() {
+      const q = examEngine.getCurrentQuestion(); const idx = examEngine.currentIndex;
+      const wrapper = document.getElementById('examQuestionsWrapper');
+      
+      let optionsHtml = '';
+      if (q.type === 'mcq' || q.type === 'true_false') {
+        q.options.forEach((opt, i) => { const isSelected = examEngine.answers[q.id] === i; optionsHtml += `<button class="option-btn ${isSelected ? 'selected' : ''}" onclick="selectAnswer('${q.id}', ${i}, this)">${opt}</button>`; });
+      } else { const val = examEngine.answers[q.id] || ''; optionsHtml = `<input type="text" class="form-control" value="${val}" oninput="examEngine.answer('${q.id}', this.value)">`; }
+      
+      wrapper.innerHTML = `<div class="q-card"><div class="d-flex justify-content-between mb-2"><span class="badge bg-secondary">Question ${idx + 1} of ${examEngine.questions.length}</span><span class="badge bg-info text-dark">${q.topic || 'General'}</span></div><div class="fw-bold mb-3 fs-5">${q.text}</div><div>${optionsHtml}</div></div>`;
+      
+      document.getElementById('prevBtn').disabled = idx === 0;
+      document.getElementById('nextBtn').style.display = (idx === examEngine.questions.length - 1) ? 'none' : 'block';
+      document.getElementById('finishBtn').style.display = (idx === examEngine.questions.length - 1) ? 'block' : 'none';
+    }
+
+    window.selectAnswer = (qId, optIdx, btn) => { examEngine.answer(qId, optIdx); btn.parentElement.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); };
+    window.prevQuestion = () => { if (examEngine.prev()) renderQuestion(); };
+    window.nextQuestion = () => { if (examEngine.next()) renderQuestion(); };
+    window.finishExam = () => { if (confirm('تأكيد إنهاء وتسليم الامتحان؟')) examEngine.finish('manual'); };
+
+    async function displayResults(result) {
+      document.getElementById('examContainer').style.display = 'none'; document.getElementById('resultsContainer').style.display = 'block';
+      document.getElementById('scoreDisplay').innerText = result.percentage + '%'; document.getElementById('gradeDisplay').innerText = `Grade: ${result.grade} (${result.correct} / ${result.total})`;
+      
+      const reviewDiv = document.getElementById('answersReview'); reviewDiv.innerHTML = '<h4 class="mb-3 text-center">Answers Review</h4>';
+      result.details.forEach((d, i) => {
+        const icon = d.isCorrect ? '<i class="fas fa-check-circle text-success"></i>' : '<i class="fas fa-times-circle text-danger"></i>';
+        reviewDiv.innerHTML += `<div class="card p-3 mb-2 border-${d.isCorrect ? 'success' : 'danger'}"><p class="fw-bold mb-1">${icon} Q${i+1}: ${d.questionText}</p><p class="mb-1 text-success" style="font-size: 0.9rem;">Your Answer: ${d.studentAnswer !== undefined ? d.studentAnswer : 'Not Answered'}</p>${!d.isCorrect ? `<p class="mb-1 text-danger" style="font-size: 0.9rem;">Correct Answer: ${d.correctAnswer}</p>` : ''}</div>`;
       });
 
-      if (isCorrect) {
-        element.classList.add('correct');
-        score++;
-      } else {
-        element.classList.add('wrong');
-        // نلون الإجابة الصح
-        Array.from(parent.children).forEach(child => {
-          if (child.getAttribute('onclick').includes('true')) {
-            child.classList.add('correct');
-          }
-        });
-      }
-
-      // تحديث النتيجة
-      document.getElementById('score').innerText = score;
-      document.getElementById('total').innerText = totalQuestions;
-      
-      // إظهار لوحة النتيجة لو خلص كل الأسئلة
-      if (answeredQuestions.size === totalQuestions) {
-        const scoreBoard = document.getElementById('scoreBoard');
-        scoreBoard.style.display = 'block';
-        scoreBoard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        
-        // لو الدرجة نهائية
-        if (score === totalQuestions) {
-          document.querySelector('#scoreBoard p').innerText = "أسطورة! إنت جاهز للامتحان 100%. 🏆";
-        } else if (score >= 7) {
-          document.querySelector('#scoreBoard p').innerText = "شغل عالي جداً! راجع الأخطاء وهتكون كامل. 🌟";
-        } else {
-          document.querySelector('#scoreBoard p').innerText = "محاولة كويسة، راجع الدروس تاني وجرب تاني. إحنا معاك! 💪";
-        }
-      }
+      if (currentUser && examEngine) { try { await saveExamResult(currentUser.uid, 'review1_sec1', { examTitle: 'Review 1', ...result }); } catch (error) { console.error("Save error:", error); } }
     }
+
+    window.downloadPDF = function() {
+      const element = document.getElementById('pdfContent'); const opt = { margin: 10, filename: 'Review1_Result.pdf', html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } };
+      const btns = element.querySelector('.d-flex'); btns.style.display = 'none'; html2pdf().from(element).set(opt).save().then(() => { btns.style.display = 'flex'; });
+    };
   </script>
 </body>
 </html>
