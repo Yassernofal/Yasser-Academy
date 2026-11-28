@@ -70,8 +70,7 @@
     .option-btn.wrong { border-color: #dc3545; background: #f8d7da; color: #721c24; }
     .timer-badge { background: #dc3545; color: #fff; padding: 10px 25px; border-radius: 50px; font-weight: 700; font-size: 1.2rem; box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3); }
 
-    /* Hidden container for PDF */
-    #pdf-content { position: absolute; left: -9999px; top: 0; width: 800px; display: block; }
+    #pdf-content { position: absolute; left: -9999px; top: 0; width: 800px; display: block; padding: 40px; background: #fff; direction: rtl; font-family: 'El Messiri', sans-serif; }
   </style>
 </head>
 <body>
@@ -180,9 +179,8 @@
   </div>
 
   <!-- المخفي بتاع الـ PDF -->
-  <div id="pdf-content" style="padding: 40px; background: #fff; direction: rtl; font-family: 'El Messiri', sans-serif;">
+  <div id="pdf-content">
     <div style="text-align: center; margin-bottom: 30px;">
-      <img src="../../assets/images/logo.png" style="height: 80px; border-radius: 50%; border: 3px solid #f7b731;" crossorigin="anonymous">
       <h2 style="font-family: 'Playfair Display', serif; color: #0a1f44; margin-top: 10px;">Mr. Yasser Nofal Academy</h2>
       <h3 style="color: #f7b731;">Unit 1: Egypt's Heritage - Complete Guide</h3>
       <hr style="border-top: 2px solid #0a1f44;">
@@ -216,7 +214,6 @@
 
     onAuthStateChanged(auth, (user) => { currentUser = user; });
 
-    // تحميل الأسئلة للـ PDF
     async function loadPDFQuestions() {
       allQuestions = await getQuestionsFromBank('sec1', 'unit1');
       const pdfEx = document.getElementById('pdfExercises');
@@ -238,26 +235,20 @@
     }
     loadPDFQuestions(); 
 
-    // ✅ تعديل دالة الـ PDF عشان تفتح تاب جديد بدل التحميل المباشر
+    // ✅ الدالة المعدلة للتحميل المباشر
     window.downloadFullPDF = function() {
       const element = document.getElementById('pdf-content');
-      element.style.display = 'block'; // نعرضه عشان المكتبة تقدر تقرأه
       
-      // بنجهز الملف
       const opt = {
         margin:       10,
         filename:     'Unit1_Guide.pdf',
         image:        { type: 'jpeg', quality: 0.98 },
-        html2canvas:  { scale: 2, useCORS: true }, // useCORS مهم عشان الصورة تظهر
+        html2canvas:  { scale: 2, useCORS: true },
         jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
       };
       
-      // بنعمل الـ PDF ونفتحه في تاب جديد
-      html2pdf().from(element).set(opt).toPdf().get('pdf').then(function(pdf) {
-        window.open(pdf.output('bloburl'), '_blank'); // يفتح في تاب جديد
-      }).then(() => {
-        element.style.display = 'none'; // نخفيه تاني
-      });
+      // تحميل مباشر
+      html2pdf().from(element).set(opt).save();
     };
 
     window.startExam = async function() {
