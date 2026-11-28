@@ -9,7 +9,10 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Playfair+Display:wght@700&family=Lateef:wght@700&display=swap" rel="stylesheet" />
   
+  <!-- مكتبات الـ PDF الاحترافية -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
 
   <script type="importmap">
   {
@@ -42,15 +45,15 @@
     .section-card:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(0,0,0,0.08); }
     .section-card h3 { font-family: 'Playfair Display', serif; color: #0a1f44; font-weight: 700; margin-bottom: 25px; border-bottom: 2px dashed #e9ecef; padding-bottom: 15px; font-size: 1.8rem; }
     
-    .reading-passage { background: #fdfbf7; border: 1px solid #f0e6d2; border-radius: 12px; padding: 25px; line-height: 1.9; font-size: 1.15rem; color: #333; font-family: 'Lateef', serif; }
+    .reading-passage { background: #fdfbf7; border: 1px solid #f0e6d2; border-radius: 12px; padding: 25px; line-height: 1.9; font-size: 1.15rem; color: #333; font-family: 'Lateef', serif; direction: ltr; text-align: left; }
 
     .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
     .vocab-item { background: #f8f9fa; padding: 15px; border-radius: 10px; text-align: center; border: 1px solid #e9ecef; transition: 0.2s; }
     .vocab-item:hover { background: #e3f2fd; transform: scale(1.05); }
-    .vocab-item strong { display: block; color: #1e3a8a; font-size: 1.2rem; margin-bottom: 5px; font-family: 'Playfair Display', serif; }
-    .vocab-item span { color: #666; font-size: 1rem; }
+    .vocab-item strong { display: block; color: #1e3a8a; font-size: 1.2rem; margin-bottom: 5px; font-family: 'Playfair Display', serif; direction: ltr; }
+    .vocab-item span { color: #666; font-size: 1rem; direction: rtl; }
 
-    .grammar-box { background: #e3f2fd; border-radius: 15px; padding: 25px; color: #0a1f44; border-left: 4px solid #1e3a8a; }
+    .grammar-box { background: #e3f2fd; border-radius: 15px; padding: 25px; color: #0a1f44; border-left: 4px solid #1e3a8a; direction: ltr; text-align: left; }
     .grammar-box h5 { font-weight: 700; color: #0a1f44; margin-top: 15px; }
     .grammar-box p, .grammar-box li { font-size: 1.1rem; }
 
@@ -62,15 +65,19 @@
 
     #examContainer { display: none; }
     .q-card { background: #fff; border-radius: 18px; padding: 30px; box-shadow: 0 8px 25px rgba(0,0,0,0.08); margin-bottom: 20px; border-top: 5px solid #1e3a8a; }
-    .q-text { font-size: 1.3rem; font-weight: 700; color: #0a1f44; margin-bottom: 20px; font-family: 'Playfair Display', serif; }
-    .option-btn { display: block; width: 100%; text-align: left; padding: 15px 20px; margin-bottom: 12px; border: 2px solid #e9ecef; border-radius: 12px; background: #fff; font-size: 1.05rem; cursor: pointer; transition: 0.2s; font-family: 'Lateef', serif; }
+    .q-text { font-size: 1.3rem; font-weight: 700; color: #0a1f44; margin-bottom: 20px; font-family: 'Playfair Display', serif; direction: ltr; text-align: left; }
+    
+    /* تنسيق الخيارات لتكون في صف واحد أو اثنين */
+    .options-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+    .option-btn { display: block; width: 100%; text-align: left; padding: 15px 20px; border: 2px solid #e9ecef; border-radius: 12px; background: #fff; font-size: 1.05rem; cursor: pointer; transition: 0.2s; font-family: 'Lateef', serif; direction: ltr; }
     .option-btn:hover { border-color: #1e3a8a; background: #f0f4fa; }
     .option-btn.selected { border-color: #1e3a8a; background: #e3f2fd; font-weight: 700; }
     .option-btn.correct { border-color: #28a745; background: #e8f5e9; color: #155724; font-weight: 700; }
     .option-btn.wrong { border-color: #dc3545; background: #f8d7da; color: #721c24; }
+    
     .timer-badge { background: #dc3545; color: #fff; padding: 10px 25px; border-radius: 50px; font-weight: 700; font-size: 1.2rem; box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3); }
 
-    #pdf-content { position: absolute; left: -9999px; top: 0; width: 800px; display: block; padding: 40px; background: #fff; direction: rtl; font-family: 'El Messiri', sans-serif; }
+    #pdf-content { display: none; }
   </style>
 </head>
 <body>
@@ -116,11 +123,11 @@
       <div class="section-card">
         <h3><i class="fas fa-spell-check text-primary"></i> 2. Grammar: Past Simple & Past Continuous</h3>
         <div class="grammar-box">
-          <h5>1. Past Simple (الماضي البسيط)</h5>
+          <h5>1. Past Simple</h5>
           <p>Use the past simple for completed past actions.</p>
           <p><em>Example: The Egyptians <strong>taught</strong> the world what civilization was.</em></p>
           
-          <h5>2. Past Continuous (الماضي المستمر)</h5>
+          <h5>2. Past Continuous</h5>
           <p>Use the past continuous (was/were + v-ing) to show that an action was in progress at a certain time in the past.</p>
           <p><em>Example: At 2 o'clock, Sama <strong>was returning</strong> home.</em></p>
           
@@ -141,7 +148,7 @@
       </div>
 
       <div class="d-flex gap-3 flex-wrap justify-content-center mb-5">
-        <button class="btn btn-custom btn-pdf" onclick="downloadFullPDF()">
+        <button class="btn btn-custom btn-pdf" onclick="generateProfessionalPDF()">
           <i class="fas fa-file-pdf"></i> تحميل ملف الشرح والأسئلة (PDF)
         </button>
         <button class="btn btn-custom btn-exam" onclick="startExam()">
@@ -178,29 +185,6 @@
 
   </div>
 
-  <!-- المخفي بتاع الـ PDF -->
-  <div id="pdf-content">
-    <div style="text-align: center; margin-bottom: 30px;">
-      <h2 style="font-family: 'Playfair Display', serif; color: #0a1f44; margin-top: 10px;">Mr. Yasser Nofal Academy</h2>
-      <h3 style="color: #f7b731;">Unit 1: Egypt's Heritage - Complete Guide</h3>
-      <hr style="border-top: 2px solid #0a1f44;">
-    </div>
-
-    <h4 style="color: #1e3a8a;">1. Vocabulary</h4>
-    <p>Heritage, Civilization, Monuments, Merchants, Crossroads, Determination, Sacrifices, Neighborhood, Identity, Pride, Preserves, Restoring.</p>
-    
-    <h4 style="color: #1e3a8a;">2. Grammar</h4>
-    <p><strong>Past Simple:</strong> Use for completed past actions.</p>
-    <p><strong>Past Continuous:</strong> Use for actions in progress in the past.</p>
-    <p><strong>While / When / During:</strong> While + Past Continuous, When + Past Simple, During + Noun.</p>
-
-    <h4 style="color: #1e3a8a;">3. Reading</h4>
-    <p style="text-align: left; direction: ltr; font-size: 0.95rem;">Egypt is a land with a heart that has been beating for thousands of years...</p>
-
-    <h4 style="color: #1e3a8a; margin-top: 30px;">4. Exercises</h4>
-    <div id="pdfExercises"></div>
-  </div>
-
   <script type="module">
     import { auth, database } from '../../firebase-config.js';
     import { ExamEngine } from '../../assets/js/exam-engine.js';
@@ -216,39 +200,74 @@
 
     async function loadPDFQuestions() {
       allQuestions = await getQuestionsFromBank('sec1', 'unit1');
-      const pdfEx = document.getElementById('pdfExercises');
-      
-      let html = '<ol style="direction: ltr; text-align: left;">';
-      allQuestions.forEach((q) => {
-        html += `<li style="margin-bottom: 15px;"><strong>${q.text}</strong><br>`;
-        if (q.type === 'mcq' && q.options) {
-          q.options.forEach((opt, optIdx) => {
-            html += `<span style="margin-right: 15px;">${String.fromCharCode(65 + optIdx)}) ${opt}</span><br>`;
-          });
-        } else {
-          html += `<span>Answer: ........................................</span>`;
-        }
-        html += '</li>';
-      });
-      html += '</ol>';
-      pdfEx.innerHTML = html;
     }
     loadPDFQuestions(); 
 
-    // ✅ الدالة المعدلة للتحميل المباشر
-    window.downloadFullPDF = function() {
-      const element = document.getElementById('pdf-content');
+    // ✅ الدالة الاحترافية للـ PDF باستخدام jsPDF
+    window.generateProfessionalPDF = async function() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF('p', 'mm', 'a4');
       
-      const opt = {
-        margin:       10,
-        filename:     'Unit1_Guide.pdf',
-        image:        { type: 'jpeg', quality: 0.98 },
-        html2canvas:  { scale: 2, useCORS: true },
-        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
-      };
+      // تنسيق الصفحة
+      doc.setFontSize(22);
+      doc.setTextColor(10, 31, 68); // Navy Blue
+      doc.text("Mr. Yasser Nofal Academy", 105, 20, { align: "center" });
       
-      // تحميل مباشر
-      html2pdf().from(element).set(opt).save();
+      doc.setFontSize(16);
+      doc.setTextColor(247, 183, 49); // Gold
+      doc.text("Unit 1: Egypt's Heritage - Complete Study Guide", 105, 30, { align: "center" });
+
+      doc.setFontSize(12);
+      doc.setTextColor(0, 0, 0);
+
+      // قسم الكلمات
+      doc.setFont(undefined, 'bold');
+      doc.text("1. Vocabulary:", 15, 45);
+      doc.setFont(undefined, 'normal');
+      doc.text("Heritage, Civilization, Monuments, Merchants, Crossroads, Determination, Sacrifices, Neighborhood, Identity, Pride, Preserves, Restoring.", 15, 52, { maxWidth: 180 });
+
+      // قسم القواعد
+      doc.setFont(undefined, 'bold');
+      doc.text("2. Grammar:", 15, 70);
+      doc.setFont(undefined, 'normal');
+      doc.text("Past Simple: Use for completed past actions. (The Egyptians taught the world.)", 15, 77);
+      doc.text("Past Continuous: Use for actions in progress in the past. (Sama was returning home.)", 15, 84);
+
+      // قسم القراءة
+      doc.setFont(undefined, 'bold');
+      doc.text("3. Reading:", 15, 95);
+      doc.setFont(undefined, 'normal');
+      doc.text("Egypt is a land with a heart that has been beating for thousands of years...", 15, 102, { maxWidth: 180 });
+
+      // قسم الأسئلة في جدول احترافي
+      doc.addPage();
+      doc.setFontSize(16);
+      doc.setTextColor(10, 31, 68);
+      doc.text("4. Comprehensive Exercises", 15, 20);
+
+      let y = 30;
+      allQuestions.forEach((q, index) => {
+        if (y > 270) { doc.addPage(); y = 20; } // لو الصفحة اتملت
+
+        doc.setFontSize(11);
+        doc.setTextColor(0, 0, 0);
+        doc.setFont(undefined, 'bold');
+        doc.text(`${index + 1}. ${q.text}`, 15, y, { maxWidth: 180 });
+        y += 7;
+
+        if (q.type === 'mcq' && q.options) {
+          doc.setFont(undefined, 'normal');
+          // طباعة الاختيارات في سطر واحد أو اتنين
+          let optText = q.options.map((opt, i) => `${String.fromCharCode(65+i)}) ${opt}`).join('    ');
+          doc.text(optText, 20, y, { maxWidth: 170 });
+          y += 10;
+        } else {
+          doc.text("Answer: ..................................................", 20, y);
+          y += 10;
+        }
+      });
+
+      doc.save("Unit1_Professional_Guide.pdf");
     };
 
     window.startExam = async function() {
@@ -289,10 +308,18 @@
       
       let optionsHtml = '';
       if (q.type === 'mcq' || q.type === 'true_false') {
-        q.options.forEach((opt, i) => { const isSelected = examEngine.answers[q.id] === i; optionsHtml += `<button class="option-btn ${isSelected ? 'selected' : ''}" onclick="selectAnswer('${q.id}', ${i}, this)">${opt}</button>`; });
-      } else { const val = examEngine.answers[q.id] || ''; optionsHtml = `<input type="text" class="form-control" value="${val}" oninput="examEngine.answer('${q.id}', this.value)">`; }
+        optionsHtml = '<div class="options-wrapper">'; // استخدام الـ Grid
+        q.options.forEach((opt, i) => { 
+          const isSelected = examEngine.answers[q.id] === i; 
+          optionsHtml += `<button class="option-btn ${isSelected ? 'selected' : ''}" onclick="selectAnswer('${q.id}', ${i}, this)">${opt}</button>`; 
+        });
+        optionsHtml += '</div>';
+      } else { 
+        const val = examEngine.answers[q.id] || ''; 
+        optionsHtml = `<input type="text" class="form-control" value="${val}" oninput="examEngine.answer('${q.id}', this.value)">`; 
+      }
       
-      wrapper.innerHTML = `<div class="q-card"><div class="d-flex justify-content-between mb-2"><span class="badge bg-secondary">Question ${idx + 1} of ${examEngine.questions.length}</span><span class="badge bg-info text-dark">${q.topic || 'General'}</span></div><div class="q-text">${q.text}</div><div>${optionsHtml}</div></div>`;
+      wrapper.innerHTML = `<div class="q-card"><div class="d-flex justify-content-between mb-2"><span class="badge bg-secondary">Question ${idx + 1} of ${examEngine.questions.length}</span><span class="badge bg-info text-dark">${q.topic || 'General'}</span></div><div class="q-text">${q.text}</div>${optionsHtml}</div>`;
       
       document.getElementById('prevBtn').disabled = idx === 0;
       document.getElementById('nextBtn').style.display = (idx === examEngine.questions.length - 1) ? 'none' : 'block';
