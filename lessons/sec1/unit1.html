@@ -7,7 +7,9 @@
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Playfair+Display:wght@700&family=Lateef:wght@700&display=swap" rel="stylesheet" />
+  
+  <!-- مكتبة تحويل الصفحة إلى PDF -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
   <script type="importmap">
@@ -21,84 +23,200 @@
   </script>
 
   <style>
-    body { font-family: 'El Messiri', sans-serif; background: #f0f4fa; padding-bottom: 50px; }
-    .navbar-custom { background: #0a1f44; padding: 14px 0; }
-    .unit-header { background: linear-gradient(135deg, #0a1f44, #1e3a8a); color: #fff; padding: 40px 30px; border-radius: 24px; margin-bottom: 30px; text-align: center; }
-    .unit-header h1 { color: #f7e05e; font-weight: 700; }
-    .section-card { background: #fff; border-radius: 18px; padding: 30px; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border-left: 5px solid #1e3a8a; }
-    .reading-passage { background: #f8f9fa; border-left: 4px solid #f7b731; border-radius: 10px; padding: 20px; line-height: 1.8; }
-    .btn-start-exam { background: #f7b731; color: #0a1f44; font-weight: 700; font-size: 1.2rem; border-radius: 50px; padding: 15px 40px; border: none; width: 100%; }
-    .q-card { background: #fff; border-radius: 18px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 20px; }
-    .option-btn { display: block; width: 100%; text-align: left; padding: 15px 20px; margin-bottom: 10px; border: 2px solid #e9ecef; border-radius: 12px; background: #fff; cursor: pointer; }
+    /* ===== Global & Watermark ===== */
+    body { font-family: 'El Messiri', sans-serif; background: #f4f7f6; padding-bottom: 50px; position: relative; overflow-x: hidden; }
+    body::before {
+      content: ""; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 80vw; height: 80vh; background-image: url('../../assets/images/logo.png');
+      background-size: contain; background-repeat: no-repeat; background-position: center;
+      opacity: 0.04; /* العلامة المائية */ z-index: -1; pointer-events: none;
+    }
+
+    /* ===== Navbar & Logo ===== */
+    .navbar-custom { background: rgba(10, 31, 68, 0.95); backdrop-filter: blur(10px); padding: 14px 0; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    .logo-img { height: 50px; margin-right: 15px; border-radius: 50%; border: 3px solid #f7e05e; object-fit: cover; }
+    .navbar-brand span { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #f7e05e; font-weight: 700; }
+
+    /* ===== Headers ===== */
+    .unit-header { background: linear-gradient(135deg, #0a1f44, #1e3a8a); color: #fff; padding: 50px 30px; border-radius: 24px; margin-bottom: 30px; text-align: center; box-shadow: 0 10px 30px rgba(10,31,68,0.3); }
+    .unit-header h1 { font-family: 'Playfair Display', serif; color: #f7e05e; font-size: 3rem; font-weight: 700; margin-bottom: 10px; }
+    .unit-header p { font-family: 'Lateef', serif; font-size: 1.5rem; color: #e0e8f0; }
+
+    /* ===== Cards & Content ===== */
+    .section-card { background: #fff; border-radius: 20px; padding: 35px; margin-bottom: 30px; box-shadow: 0 8px 25px rgba(0,0,0,0.05); border-left: 6px solid #f7b731; transition: 0.3s; }
+    .section-card:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(0,0,0,0.08); }
+    .section-card h3 { font-family: 'Playfair Display', serif; color: #0a1f44; font-weight: 700; margin-bottom: 25px; border-bottom: 2px dashed #e9ecef; padding-bottom: 15px; font-size: 1.8rem; }
+    
+    .reading-passage { background: #fdfbf7; border: 1px solid #f0e6d2; border-radius: 12px; padding: 25px; line-height: 1.9; font-size: 1.15rem; color: #333; font-family: 'Lateef', serif; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+    .vocab-item { background: #f8f9fa; padding: 15px; border-radius: 10px; text-align: center; border: 1px solid #e9ecef; transition: 0.2s; }
+    .vocab-item:hover { background: #e3f2fd; transform: scale(1.05); }
+    .vocab-item strong { display: block; color: #1e3a8a; font-size: 1.2rem; margin-bottom: 5px; font-family: 'Playfair Display', serif; }
+    .vocab-item span { color: #666; font-size: 1rem; }
+
+    .grammar-box { background: #e3f2fd; border-radius: 15px; padding: 25px; color: #0a1f44; border-left: 4px solid #1e3a8a; }
+    .grammar-box h5 { font-weight: 700; color: #0a1f44; margin-top: 15px; }
+    .grammar-box p, .grammar-box li { font-size: 1.1rem; }
+
+    /* ===== Buttons ===== */
+    .btn-custom { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem; padding: 12px 30px; border-radius: 50px; transition: 0.3s; border: none; letter-spacing: 1px; }
+    .btn-exam { background: #f7b731; color: #0a1f44; box-shadow: 0 4px 15px rgba(247, 183, 49, 0.4); }
+    .btn-exam:hover { background: #ffca28; transform: translateY(-3px); }
+    .btn-pdf { background: #dc3545; color: #fff; box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4); }
+    .btn-pdf:hover { background: #c82333; transform: translateY(-3px); }
+
+    /* ===== Exam UI ===== */
+    #examContainer { display: none; }
+    .q-card { background: #fff; border-radius: 18px; padding: 30px; box-shadow: 0 8px 25px rgba(0,0,0,0.08); margin-bottom: 20px; border-top: 5px solid #1e3a8a; }
+    .q-text { font-size: 1.3rem; font-weight: 700; color: #0a1f44; margin-bottom: 20px; font-family: 'Playfair Display', serif; }
+    .option-btn { display: block; width: 100%; text-align: left; padding: 15px 20px; margin-bottom: 12px; border: 2px solid #e9ecef; border-radius: 12px; background: #fff; font-size: 1.05rem; cursor: pointer; transition: 0.2s; font-family: 'Lateef', serif; }
+    .option-btn:hover { border-color: #1e3a8a; background: #f0f4fa; }
     .option-btn.selected { border-color: #1e3a8a; background: #e3f2fd; font-weight: 700; }
+    .option-btn.correct { border-color: #28a745; background: #e8f5e9; color: #155724; font-weight: 700; }
+    .option-btn.wrong { border-color: #dc3545; background: #f8d7da; color: #721c24; }
+    .timer-badge { background: #dc3545; color: #fff; padding: 10px 25px; border-radius: 50px; font-weight: 700; font-size: 1.2rem; box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3); }
+
+    /* ===== PDF Container (Hidden) ===== */
+    #pdf-content { display: none; }
   </style>
 </head>
 <body>
 
-  <nav class="navbar navbar-dark navbar-custom">
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark navbar-custom sticky-top">
     <div class="container">
-      <a class="navbar-brand text-warning fw-bold" href="../../index.html">Mr. Yasser Nofal</a>
+      <a class="navbar-brand d-flex align-items-center" href="../../index.html">
+        <img src="../../assets/images/logo.png" alt="Logo" class="logo-img" onerror="this.style.display='none'">
+        <span>Mr. Yasser Nofal Academy</span>
+      </a>
       <div class="ms-auto">
-        <a class="nav-link text-white d-inline" href="../../lessons.html">Lessons</a>
+        <a class="btn btn-outline-warning btn-sm" href="../../lessons.html"><i class="fas fa-arrow-left"></i> Back to Lessons</a>
       </div>
     </div>
   </nav>
 
-  <div class="container mt-4" style="max-width: 900px;">
+  <div class="container mt-4" style="max-width: 1000px;">
     
+    <!-- ================= MAIN LESSON ================= -->
     <div id="lessonContainer">
       <div class="unit-header">
         <h1>Unit 1: Egypt's Heritage</h1>
+        <p>Taking Pride in Our Beloved Egypt</p>
       </div>
+
+      <!-- Vocabulary Section -->
       <div class="section-card">
-        <h3><i class="fas fa-book-open text-primary"></i> Reading</h3>
+        <h3><i class="fas fa-language text-primary"></i> 1. Vocabulary</h3>
+        <div class="vocab-grid">
+          <div class="vocab-item"><strong>Heritage</strong><span>تراث</span></div>
+          <div class="vocab-item"><strong>Civilization</strong><span>حضارة</span></div>
+          <div class="vocab-item"><strong>Monuments</strong><span>آثار / معالم</span></div>
+          <div class="vocab-item"><strong>Merchants</strong><span>تجار</span></div>
+          <div class="vocab-item"><strong>Crossroads</strong><span>ملتقى طرق</span></div>
+          <div class="vocab-item"><strong>Determination</strong><span>إصرار / عزيمة</span></div>
+          <div class="vocab-item"><strong>Sacrifices</strong><span>تضحيات</span></div>
+          <div class="vocab-item"><strong>Neighborhood</strong><span>حي سكني</span></div>
+          <div class="vocab-item"><strong>Identity</strong><span>هوية</span></div>
+          <div class="vocab-item"><strong>Pride</strong><span>فخر</span></div>
+          <div class="vocab-item"><strong>Preserves</strong><span>يحافظ على</span></div>
+          <div class="vocab-item"><strong>Restoring</strong><span>ترميم</span></div>
+        </div>
+      </div>
+
+      <!-- Grammar Section -->
+      <div class="section-card">
+        <h3><i class="fas fa-spell-check text-primary"></i> 2. Grammar: Past Simple & Past Continuous</h3>
+        <div class="grammar-box">
+          <h5>1. Past Simple (الماضي البسيط)</h5>
+          <p>Use the past simple for completed past actions.</p>
+          <p><em>Example: The Egyptians <strong>taught</strong> the world what civilization was.</em></p>
+          
+          <h5>2. Past Continuous (الماضي المستمر)</h5>
+          <p>Use the past continuous (was/were + v-ing) to show that an action was in progress at a certain time in the past.</p>
+          <p><em>Example: At 2 o'clock, Sama <strong>was returning</strong> home.</em></p>
+          
+          <h5>3. While, As, Just as, When and During</h5>
+          <ul>
+            <li><strong>While / As / Just as:</strong> followed by Past Continuous. <em>(While I was going home, I met her.)</em></li>
+            <li><strong>When:</strong> followed by Past Simple. <em>(When I arrived, she was sleeping.)</em></li>
+            <li><strong>During:</strong> followed by a noun. <em>(During the match, he broke his leg.)</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Reading Section -->
+      <div class="section-card">
+        <h3><i class="fas fa-book-open text-primary"></i> 3. Reading: Taking Pride in Our Beloved Egypt</h3>
         <div class="reading-passage">
           Egypt is a land with a heart that has been beating for thousands of years. We are proud to call it our home. It is a place where the past and the present meet in harmony. Egypt has always played an important role in the world. Our ancestors built one of the greatest civilizations in history. They gave the world knowledge in writing, mathematics, and medicine. The hieroglyphs carved into temple walls were not just beautiful art; they were a way to record history. The Library of Alexandria once gathered knowledge from all over the world, making Egypt a center of learning. Egypt was also a crossroads for trade. Merchants traveled along the Nile and across the deserts, carrying goods such as gold, spices, papyrus, and grain. Our land was a bridge where people met and exchanged ideas, making Egypt a source of inspiration for many civilizations. Today, Egypt continues to grow. Our cities rise with modern buildings, while our historical monuments still stand with pride. We are building new roads, bridges, and neighborhoods that show the world our determination to progress. From the Pyramids of Giza to the Grand Egyptian Museum, we continue to honor our history while shaping our future. We take pride in our country, not only for its beauty, but also because we understand the sacrifices of our ancestors. We work hard to make it greater for generations to come. Every citizen has a role to play – protecting our heritage, contributing to our economy, and sharing our culture with the world.
         </div>
       </div>
-      <div class="section-card">
-        <h3><i class="fas fa-spell-check text-primary"></i> Grammar: Past Simple & Past Continuous</h3>
-        <p><strong>Past Simple:</strong> Use for completed past actions. (The Egyptians taught the world.)</p>
-        <p><strong>Past Continuous:</strong> Use for actions in progress in the past. (Sama was returning home.)</p>
-        <p><strong>While / When / During:</strong> While + Past Continuous, When + Past Simple, During + Noun.</p>
-      </div>
 
-      <button class="btn-start-exam" onclick="startExam()">
-        <i class="fas fa-play-circle"></i> Start Comprehensive Exam (Unit 1)
-      </button>
+      <!-- Action Buttons -->
+      <div class="d-flex gap-3 flex-wrap justify-content-center mb-5">
+        <button class="btn btn-custom btn-pdf" onclick="downloadFullPDF()">
+          <i class="fas fa-file-pdf"></i> تحميل ملف الشرح والأسئلة (PDF)
+        </button>
+        <button class="btn btn-custom btn-exam" onclick="startExam()">
+          <i class="fas fa-play-circle"></i> ابدأ الامتحان التفاعلي
+        </button>
+      </div>
     </div>
 
-    <!-- قسم الامتحان -->
-    <div id="examContainer" style="display: none;">
-      <div class="d-flex justify-content-between mb-4">
-        <h2 style="color: #0a1f44; font-weight: 700;">Unit 1 Exam</h2>
-        <div class="badge bg-danger fs-5 p-2" id="examTimer">60:00</div>
+    <!-- ================= EXAM UI ================= -->
+    <div id="examContainer">
+      <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 rounded-4 shadow-sm">
+        <h2 style="color: #0a1f44; font-weight: 700; font-family: 'Playfair Display', serif;">Unit 1 Exam</h2>
+        <div class="timer-badge" id="examTimer">60:00</div>
       </div>
       <div id="examQuestionsWrapper"></div>
-      
       <div class="d-flex gap-2 mt-4">
-        <button class="btn btn-secondary w-50" onclick="prevQuestion()" id="prevBtn">Previous</button>
-        <button class="btn btn-primary w-50" onclick="nextQuestion()" id="nextBtn">Next</button>
+        <button class="btn btn-secondary w-50" onclick="prevQuestion()" id="prevBtn" style="border-radius: 50px;">Previous</button>
+        <button class="btn btn-primary w-50" onclick="nextQuestion()" id="nextBtn" style="border-radius: 50px;">Next</button>
       </div>
-      
-      <!-- الزرار الجديد: إنهاء في أي وقت -->
-      <button class="btn btn-danger w-100 mt-3" onclick="finishExam()" id="finishBtn" style="border-radius: 50px; padding: 12px;">
-        <i class="fas fa-flag-checkered"></i> إنهاء وتسليم الامتحان
-      </button>
+      <button class="btn btn-danger w-100 mt-3" onclick="finishExam()" id="finishBtn" style="border-radius: 50px; padding: 12px;"><i class="fas fa-flag-checkered"></i> إنهاء وتسليم الامتحان</button>
     </div>
 
-    <!-- النتيجة -->
+    <!-- ================= RESULTS UI ================= -->
     <div id="resultsContainer" style="display: none;">
-      <div class="section-card text-center" id="pdfContent">
-        <h2 style="color: #0a1f44; font-weight: 700;">Final Result</h2>
+      <div class="section-card text-center" id="pdfResultContent">
+        <h2 style="color: #0a1f44; font-weight: 700; font-family: 'Playfair Display', serif;">Final Result</h2>
         <div style="font-size: 4rem; color: #28a745; font-weight: 700;" id="scoreDisplay">0%</div>
         <p style="font-size: 1.2rem;" id="gradeDisplay">Evaluating...</p>
         <div class="d-flex justify-content-center gap-2 mt-3">
-          <button class="btn btn-primary" onclick="location.reload()">Retake</button>
-          <button class="btn btn-danger" onclick="downloadPDF()"><i class="fas fa-file-pdf"></i> PDF</button>
+          <button class="btn btn-primary" onclick="location.reload()" style="border-radius: 50px;">Retake Exam</button>
+          <button class="btn btn-danger" onclick="downloadResultPDF()" style="border-radius: 50px;"><i class="fas fa-file-pdf"></i> PDF</button>
         </div>
         <div id="answersReview" class="text-start mt-4"></div>
       </div>
+    </div>
+
+  </div>
+
+  <!-- ================= HIDDEN PDF CONTENT (الشرح والأسئلة) ================= -->
+  <div id="pdf-content" style="padding: 40px; font-family: 'El Messiri', sans-serif; direction: rtl;">
+    <div style="text-align: center; margin-bottom: 30px;">
+      <img src="../../assets/images/logo.png" style="height: 80px; border-radius: 50%; border: 3px solid #f7b731;">
+      <h2 style="font-family: 'Playfair Display', serif; color: #0a1f44; margin-top: 10px;">Mr. Yasser Nofal Academy</h2>
+      <h3 style="color: #f7b731;">Unit 1: Egypt's Heritage - Complete Study Guide</h3>
+      <hr style="border-top: 2px solid #0a1f44;">
+    </div>
+
+    <h4 style="color: #1e3a8a;">1. Vocabulary (الكلمات)</h4>
+    <p>Heritage (تراث), Civilization (حضارة), Monuments (آثار), Merchants (تجار), Crossroads (ملتقى طرق), Determination (إصرار), Sacrifices (تضحيات), Neighborhood (حي سكني), Identity (هوية), Pride (فخر), Preserves (يحافظ على), Restoring (ترميم).</p>
+    
+    <h4 style="color: #1e3a8a;">2. Grammar (القواعد)</h4>
+    <p><strong>Past Simple:</strong> Use for completed past actions. (The Egyptians taught the world.)</p>
+    <p><strong>Past Continuous:</strong> Use for actions in progress in the past. (Sama was returning home.)</p>
+    <p><strong>While / When / During:</strong> While + Past Continuous, When + Past Simple, During + Noun.</p>
+
+    <h4 style="color: #1e3a8a;">3. Reading (القراءة)</h4>
+    <p style="text-align: left; direction: ltr; font-size: 0.95rem;">Egypt is a land with a heart that has been beating for thousands of years. We are proud to call it our home. It is a place where the past and the present meet in harmony. Egypt has always played an important role in the world. Our ancestors built one of the greatest civilizations in history. They gave the world knowledge in writing, mathematics, and medicine. The hieroglyphs carved into temple walls were not just beautiful art; they were a way to record history. The Library of Alexandria once gathered knowledge from all over the world, making Egypt a center of learning. Egypt was also a crossroads for trade. Merchants traveled along the Nile and across the deserts, carrying goods such as gold, spices, papyrus, and grain. Our land was a bridge where people met and exchanged ideas, making Egypt a source of inspiration for many civilizations. Today, Egypt continues to grow. Our cities rise with modern buildings, while our historical monuments still stand with pride. We are building new roads, bridges, and neighborhoods that show the world our determination to progress. From the Pyramids of Giza to the Grand Egyptian Museum, we continue to honor our history while shaping our future. We take pride in our country, not only for its beauty, but also because we understand the sacrifices of our ancestors. We work hard to make it greater for generations to come. Every citizen has a role to play – protecting our heritage, contributing to our economy, and sharing our culture with the world.</p>
+
+    <h4 style="color: #1e3a8a; margin-top: 30px;">4. Comprehensive Exercises (أسئلة شاملة)</h4>
+    <div id="pdfExercises">
+      <!-- سيتم توليد الأسئلة هنا تلقائياً بواسطة الجافاسكريبت -->
     </div>
   </div>
 
@@ -111,13 +229,56 @@
 
     let examEngine = null;
     let currentUser = null;
+    let allQuestions = []; // لتخزين الأسئلة للـ PDF
 
     onAuthStateChanged(auth, (user) => { currentUser = user; });
 
+    // تحميل أسئلة الـ PDF عند فتح الصفحة
+    async function loadPDFQuestions() {
+      allQuestions = await getQuestionsFromBank('sec1', 'unit1');
+      const pdfEx = document.getElementById('pdfExercises');
+      
+      // عرض الأسئلة في ملف الـ PDF (بدون إجابات)
+      let html = '<ol style="direction: ltr; text-align: left;">';
+      allQuestions.forEach((q, i) => {
+        html += `<li style="margin-bottom: 15px;"><strong>${q.text}</strong><br>`;
+        if (q.type === 'mcq' && q.options) {
+          q.options.forEach((opt, optIdx) => {
+            html += `<span style="margin-right: 15px;">${String.fromCharCode(65 + optIdx)}) ${opt}</span><br>`;
+          });
+        } else {
+          html += `<span>Answer: ........................................</span>`;
+        }
+        html += '</li>';
+      });
+      html += '</ol>';
+      pdfEx.innerHTML = html;
+    }
+    loadPDFQuestions(); // شغلها أول ما الصفحة تفتح
+
+    // دالة تحميل ملف الـ PDF الشامل
+    window.downloadFullPDF = function() {
+      const element = document.getElementById('pdf-content');
+      element.style.display = 'block'; // إظهار المحتوى المخفي مؤقتاً
+      
+      const opt = {
+        margin:       10,
+        filename:     'Unit1_Comprehensive_Guide.pdf',
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2 },
+        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+      
+      html2pdf().from(element).set(opt).save().then(() => {
+        element.style.display = 'none'; // إخفاءه تاني بعد التحميل
+      });
+    };
+
+    // بدء الامتحان
     window.startExam = async function() {
       if (!currentUser) { alert('⚠️ يرجى تسجيل الدخول أولاً.'); window.location.href = '../../login.html'; return; }
       
-      const btn = document.querySelector('.btn-start-exam'); const originalText = btn.innerHTML;
+      const btn = document.querySelector('.btn-exam'); const originalText = btn.innerHTML;
       btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Checking...'; btn.disabled = true;
 
       try {
@@ -132,11 +293,10 @@
         if (!isAllowed) { alert('🔒 هذا المحتوى مخصص للمشتركين فقط.'); btn.innerHTML = originalText; btn.disabled = false; return; }
 
         btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
-        const questions = await getQuestionsFromBank('sec1', 'unit1');
         
-        if (questions.length === 0) { alert('لا توجد أسئلة.'); btn.innerHTML = originalText; btn.disabled = false; return; }
+        if (allQuestions.length === 0) { alert('لا توجد أسئلة.'); btn.innerHTML = originalText; btn.disabled = false; return; }
 
-        examEngine = new ExamEngine({ title: 'Unit 1', duration: 60, questionCount: questions.length }, questions, {
+        examEngine = new ExamEngine({ title: 'Unit 1', duration: 60, questionCount: allQuestions.length }, allQuestions, {
           shuffleQuestions: true, shuffleOptions: true,
           onTick: (time) => { document.getElementById('examTimer').innerText = examEngine.formatTime(time); },
           onFinish: (result) => { displayResults(result); }
@@ -147,6 +307,7 @@
       } catch (error) { console.error(error); alert('حدث خطأ.'); btn.innerHTML = originalText; btn.disabled = false; }
     };
 
+    // عرض السؤال
     function renderQuestion() {
       const q = examEngine.getCurrentQuestion(); const idx = examEngine.currentIndex;
       const wrapper = document.getElementById('examQuestionsWrapper');
@@ -156,19 +317,19 @@
         q.options.forEach((opt, i) => { const isSelected = examEngine.answers[q.id] === i; optionsHtml += `<button class="option-btn ${isSelected ? 'selected' : ''}" onclick="selectAnswer('${q.id}', ${i}, this)">${opt}</button>`; });
       } else { const val = examEngine.answers[q.id] || ''; optionsHtml = `<input type="text" class="form-control" value="${val}" oninput="examEngine.answer('${q.id}', this.value)">`; }
       
-      wrapper.innerHTML = `<div class="q-card"><div class="d-flex justify-content-between mb-2"><span class="badge bg-secondary">Question ${idx + 1} of ${examEngine.questions.length}</span><span class="badge bg-info text-dark">${q.topic || 'General'}</span></div><div class="fw-bold mb-3 fs-5">${q.text}</div><div>${optionsHtml}</div></div>`;
+      wrapper.innerHTML = `<div class="q-card"><div class="d-flex justify-content-between mb-2"><span class="badge bg-secondary">Question ${idx + 1} of ${examEngine.questions.length}</span><span class="badge bg-info text-dark">${q.topic || 'General'}</span></div><div class="q-text">${q.text}</div><div>${optionsHtml}</div></div>`;
       
       document.getElementById('prevBtn').disabled = idx === 0;
       document.getElementById('nextBtn').style.display = (idx === examEngine.questions.length - 1) ? 'none' : 'block';
-      // الزرار شغال دايماً حتى لو في السؤال الأول
       document.getElementById('finishBtn').style.display = 'block'; 
     }
 
     window.selectAnswer = (qId, optIdx, btn) => { examEngine.answer(qId, optIdx); btn.parentElement.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); };
     window.prevQuestion = () => { if (examEngine.prev()) renderQuestion(); };
     window.nextQuestion = () => { if (examEngine.next()) renderQuestion(); };
-    window.finishExam = () => { if (confirm('هل أنت متأكد من إنهاء وتسليم الامتحان الآن؟ (الأسئلة التي لم تجب عليها ستُحسب خاطئة)')) examEngine.finish('manual'); };
+    window.finishExam = () => { if (confirm('هل أنت متأكد من إنهاء وتسليم الامتحان الآن؟')) examEngine.finish('manual'); };
 
+    // عرض النتيجة
     async function displayResults(result) {
       document.getElementById('examContainer').style.display = 'none'; document.getElementById('resultsContainer').style.display = 'block';
       document.getElementById('scoreDisplay').innerText = result.percentage + '%'; document.getElementById('gradeDisplay').innerText = `Grade: ${result.grade} (${result.correct} / ${result.total})`;
@@ -182,9 +343,12 @@
       if (currentUser && examEngine) { try { await saveExamResult(currentUser.uid, 'unit1_sec1', { examTitle: 'Unit 1', ...result }); } catch (error) { console.error("Save error:", error); } }
     }
 
-    window.downloadPDF = function() {
-      const element = document.getElementById('pdfContent'); const opt = { margin: 10, filename: 'Unit1_Result.pdf', html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } };
-      const btns = element.querySelector('.d-flex'); btns.style.display = 'none'; html2pdf().from(element).set(opt).save().then(() => { btns.style.display = 'flex'; });
+    // تحميل نتيجة الامتحان PDF
+    window.downloadResultPDF = function() {
+      const element = document.getElementById('pdfResultContent');
+      const opt = { margin: 10, filename: 'Unit1_Result.pdf', html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } };
+      const btns = element.querySelector('.d-flex'); btns.style.display = 'none';
+      html2pdf().from(element).set(opt).save().then(() => { btns.style.display = 'flex'; });
     };
   </script>
 </body>
