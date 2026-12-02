@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Unit 1: Life in a Digital World - الشرح الكامل | أكاديمية مستر ياسر نوفل</title>
+  <meta name="description" content="الشرح الكامل للوحدة الأولى - Life in a Digital World - الصف الأول الإعدادي" />
   
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Cinzel:wght@600;700&family=El+Messiri:wght@500;700&family=Tajawal:wght@400;500;700&family=Poppins:wght@400;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Cinzel:wght@600;700&family=El+Messiri:wght@500;700&family=Tajawal:wght@400;500;700&family=Poppins:wght@400;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;700&display=swap" rel="stylesheet" />
   
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -91,15 +92,17 @@
     @media (max-width: 768px) { .story-scene { grid-template-columns: 1fr; } }
     .scene-illustration { background: #e3f2fd; padding: 40px 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 350px; }
     .scene-emoji-group { display: flex; gap: 15px; font-size: 3rem; margin-bottom: 20px; }
+    .scene-caption { font-family: 'Tajawal', sans-serif; color: #0a1f44; font-weight: 700; font-size: 1.05rem; text-align: center; background: rgba(255,255,255,0.9); padding: 8px 16px; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
     .scene-text { padding: 35px 30px; background: #fff; display: flex; flex-direction: column; justify-content: center; }
     .scene-text .scene-number { display: inline-block; background: #f7e05e; color: #0a1f44; width: 40px; height: 40px; border-radius: 50%; line-height: 40px; text-align: center; font-weight: 800; font-family: 'Cinzel', serif; margin-bottom: 15px; }
     .scene-text p { font-family: 'Amiri', 'Poppins', serif; direction: ltr; text-align: left; font-size: 1.1rem; line-height: 1.9; color: #333; margin-bottom: 12px; }
-    .scene-text .arabic-translation { direction: rtl; text-align: right; font-family: 'Tajawal', sans-serif; color: #666; font-size: 1rem; line-height: 1.8; padding-top: 12px; border-top: 1px dashed #e9ecef; margin-top: 12px; }
+    .scene-text .arabic-translation { direction: rtl; text-align: right; font-family: 'Tajawal', sans-serif; color: #666; font-size: 1rem; line-height: 1.8; padding-top: 12px; border-top: 1px dashed #e9ecef; margin-top: 12px; font-style: italic; }
 
     /* Characters */
     .story-characters { display: flex; flex-wrap: wrap; gap: 15px; padding: 25px 30px; background: #f8f9fa; border-top: 2px dashed #f7e05e; justify-content: center; }
-    .character-card { background: #fff; padding: 15px 20px; border-radius: 16px; display: flex; align-items: center; gap: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); flex: 1 1 200px; max-width: 250px; }
-    .character-avatar { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; }
+    .character-card { background: #fff; padding: 15px 20px; border-radius: 16px; display: flex; align-items: center; gap: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); flex: 1 1 200px; max-width: 250px; transition: 0.3s; border: 2px solid transparent; }
+    .character-card:hover { transform: translateY(-5px); border-color: #f7e05e; box-shadow: 0 8px 20px rgba(247, 224, 94, 0.25); }
+    .character-avatar { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0; }
     .character-info h5 { font-family: 'Cinzel', serif; color: #0a1f44; margin: 0 0 3px; font-size: 1rem; font-weight: 700; direction: ltr; text-align: left; }
     .character-info p { font-family: 'Tajawal', sans-serif; color: #666; margin: 0; font-size: 0.85rem; direction: ltr; text-align: left; }
 
@@ -620,39 +623,28 @@
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    // ===== Interactive Exercises =====
     document.querySelectorAll('.exercise').forEach(exercise => {
       const correctAnswer = exercise.dataset.answer;
       const feedback = exercise.querySelector('.feedback');
       const options = exercise.querySelectorAll('.option');
-      
       options.forEach(option => {
         option.addEventListener('click', () => {
           if (option.classList.contains('correct') || option.classList.contains('wrong')) return;
-          
           const selected = option.dataset.value;
           options.forEach(o => o.style.pointerEvents = 'none');
-          
           if (selected === correctAnswer) {
             option.classList.add('correct');
             feedback.textContent = '✅ إجابة صحيحة! أحسنت!';
             feedback.className = 'feedback show success';
           } else {
             option.classList.add('wrong');
-            options.forEach(o => {
-              if (o.dataset.value === correctAnswer) {
-                o.classList.add('correct');
-              }
-            });
+            options.forEach(o => { if (o.dataset.value === correctAnswer) o.classList.add('correct'); });
             feedback.textContent = '❌ إجابة خاطئة. الإجابة الصحيحة موضحة بالأخضر.';
             feedback.className = 'feedback show error';
           }
         });
       });
     });
-
-    console.log('✅ Unit 1 - Life in a Digital World loaded successfully');
   </script>
-
 </body>
 </html>
