@@ -1,4 +1,6 @@
-// إعدادات الفايربيز بتاعتك
+// ==========================================
+// إعدادات الفايربيز (غيرها لبيانات مشروعك)
+// ==========================================
 const firebaseConfig = {
     apiKey: "YOUR_API_KEY",
     authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
@@ -14,8 +16,11 @@ if (!firebase.apps.length) {
 const db = firebase.firestore();
 const auth = firebase.auth();
 
-// الأسئلة (كل أسئلة كتاب التقييمات Giants)
+// ==========================================
+// الأسئلة (من كتاب التقييمات Giants)
+// ==========================================
 const examQuestions = [
+    // --- الجزء الأول: Vocabulary ---
     { q: "My watch is very expensive. The synonym of the word 'expensive' is:", options: ["cheap", "invaluable", "valuable", "inexpensive"], answer: 2 },
     { q: "Pollution has a bad effect on our health. The antonym of 'effect' is:", options: ["cause", "reason", "impact", "influence"], answer: 0 },
     { q: "Cutting down trees .......... serious problems to the environment.", options: ["lies", "betrays", "causes", "reduces"], answer: 2 },
@@ -37,11 +42,15 @@ const examQuestions = [
     { q: "He needs great .......... to teach the young children how to read.", options: ["honesty", "pressure", "patience", "project"], answer: 2 },
     { q: "We should .......... plastic bottles to reduce the amount of new plastic needed.", options: ["introduce", "produce", "misuse", "reuse"], answer: 3 },
     { q: "I like to collect stamps from different countries. The synonym of 'collect' is:", options: ["gather", "cut", "join", "use"], answer: 0 },
+
+    // --- الجزء الثاني: Structure ---
     { q: "He suggested that we .......... to the zoo.", options: ["go", "to go", "gone", "going"], answer: 0 },
     { q: "I have finished .......... the report.", options: ["to write", "writing", "wrote", "write"], answer: 1 },
     { q: "Our house was robbed last night as we forgot .......... the front door.", options: ["locking", "to lock", "locked", "locks"], answer: 1 },
     { q: "I intend .......... a new mobile for my brother's birthday.", options: ["will buy", "would buy", "to buy", "buy"], answer: 2 },
     { q: "Asmaa suggested .......... to the zoo to see the giraffe.", options: ["go", "to going", "going", "to go"], answer: 2 },
+    
+    // --- الجزء الثالث: Rewrite ---
     { q: "Rewrite: The thief said that he had stolen the jewellery. (admitted)", options: ["He admitted stealing the jewellery.", "He admitted to steal the jewellery.", "He admitted steal the jewellery.", "He admitted stolen the jewellery."], answer: 0 },
     { q: "Rewrite: He didn't want to come to the meeting. (refused)", options: ["He refused to come to the meeting.", "He refused coming to the meeting.", "He refused come to the meeting.", "He refused to coming to the meeting."], answer: 0 },
     { q: "Rewrite: It's not a good idea to smoke cigarettes. (avoid)", options: ["You should avoid smoking cigarettes.", "You should avoid to smoke cigarettes.", "You should avoid smoke cigarettes.", "You should avoid smoked cigarettes."], answer: 0 },
@@ -52,6 +61,8 @@ const examQuestions = [
     { q: "Rewrite: Could you turn the light off, please? (mind)", options: ["Would you mind turning the light off?", "Would you mind to turn the light off?", "Would you mind turn the light off?", "Would you mind turned the light off?"], answer: 0 },
     { q: "Rewrite: She said that she didn't break the glass. (denied)", options: ["She denied breaking the glass.", "She denied to break the glass.", "She denied break the glass.", "She denied broken the glass."], answer: 0 },
     { q: "Rewrite: Why don't we go to the theatre? (I suggested)", options: ["I suggested going to the theatre.", "I suggested to go to the theatre.", "I suggested go to the theatre.", "I suggested went to the theatre."], answer: 0 },
+
+    // --- الجزء الرابع: Find the mistake ---
     { q: "Find the mistake: He enjoys to play football with his mates.", options: ["He", "enjoys", "to play (should be playing)", "with"], answer: 2 },
     { q: "Find the mistake: I decided going to the party.", options: ["I", "decided", "going (should be to go)", "to the party"], answer: 2 },
     { q: "Find the mistake: They promised helping us.", options: ["They", "promised", "helping (should be to help)", "us"], answer: 2 },
@@ -62,6 +73,8 @@ const examQuestions = [
     { q: "Find the mistake: They enjoy to listen to music.", options: ["They", "enjoy", "to listen (should be listening)", "music"], answer: 2 },
     { q: "Find the mistake: She agreed helping me with my homework.", options: ["She", "agreed", "helping (should be to help)", "homework"], answer: 2 },
     { q: "Find the mistake: He refused working late.", options: ["He", "refused", "working (should be to work)", "late"], answer: 2 },
+
+    // --- الجزء الخامس: Reading Comprehension ---
     { q: "To clean or dry the glass in front of the driver, use ..........", options: ["brakes", "the wipers", "the mirror", "seat belt"], answer: 1 },
     { q: "The synonym of the phrasal verb 'crash into' is ..........", options: ["bang against", "spoil", "pay a fine", "to follow"], answer: 0 },
     { q: "In order not to pay a fine, you must ..........", options: ["adjust your mirror", "fasten your seat belt", "check your oil", "change the tyres"], answer: 1 },
@@ -71,10 +84,14 @@ const examQuestions = [
     { q: "The best title for the passage is '..........'.", options: ["Extreme rules", "The rules of life", "Why people don't like rules", "The importance of rules"], answer: 3 }
 ];
 
+// ==========================================
+// منطق الامتحان التفاعلي
+// ==========================================
 let currentQuestion = 0;
 let score = 0;
 
 function startExam() {
+    // إخفاء زرار البدء وإظهار مكان الأسئلة
     document.querySelector('.btn-exam').style.display = 'none';
     document.getElementById('exam-area').style.display = 'block';
     loadQuestion();
@@ -82,6 +99,7 @@ function startExam() {
 
 function loadQuestion() {
     const container = document.getElementById('question-container');
+    
     if (currentQuestion >= examQuestions.length) {
         finishExam();
         return;
@@ -112,9 +130,11 @@ function nextQuestion() {
         alert("من فضلك اختر إجابة أولاً!");
         return;
     }
+    
     if (parseInt(selected.value) === examQuestions[currentQuestion].answer) {
         score++;
     }
+    
     currentQuestion++;
     loadQuestion();
 }
@@ -133,9 +153,13 @@ function finishExam() {
         </div>
     `;
 
+    // حفظ النتيجة في الفايربيز
     saveResultToFirebase(score, examQuestions.length, percentage);
 }
 
+// ==========================================
+// دالة الرفع للفايربيز
+// ==========================================
 async function saveResultToFirebase(score, total, percentage) {
     const user = auth.currentUser;
     if (user) {
