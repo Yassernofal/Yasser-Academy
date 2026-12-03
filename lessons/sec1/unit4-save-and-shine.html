@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Unit 4: Save and Shine | Mr. Yasser Nofal</title>
     
-    <!-- ملفات التصميم (نفس ستايل الأكاديمية) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
@@ -23,19 +22,30 @@
         .content-card { background: #fff; border-radius: 16px; padding: 30px; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-right: 5px solid #f7b731; }
         .content-card h3 { color: #0a1f44; font-weight: 700; border-bottom: 2px solid #f0f4fa; padding-bottom: 10px; margin-bottom: 20px; }
         
-        .vocab-table th { background: #0a1f44; color: #f7e05e; }
+        /* ستايل النصوص الانجليزية */
+        .en-text { direction: ltr; text-align: left; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        .vocab-table th { background: #0a1f44; color: #f7e05e; text-align: center; }
         .vocab-table td { vertical-align: middle; text-align: center; }
+        .vocab-table td.en-text { text-align: left; }
         
         .highlight { background: #fff3cd; padding: 2px 5px; border-radius: 4px; font-weight: bold; }
         
-        .btn-exam { background: #f7b731; color: #0a1f44; font-size: 20px; font-weight: 700; border-radius: 50px; padding: 15px 40px; border: none; transition: 0.3s; width: 100%; max-width: 400px; margin: 0 auto; display: block; }
-        .btn-exam:hover { background: #0a1f44; color: #f7e05e; }
+        /* الأزرار */
+        .btn-actions { display: flex; justify-content: center; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
+        .btn-pdf { background: #dc3545; color: #fff; font-size: 18px; font-weight: 700; border-radius: 50px; padding: 12px 30px; border: none; transition: 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+        .btn-pdf:hover { background: #c82333; color: #fff; }
         
-        .question-box { background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 15px; border-left: 4px solid #1e3a8a; }
-        .option-label { display: block; padding: 10px; background: #fff; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 8px; cursor: pointer; transition: 0.2s; }
+        .btn-exam { background: #f7b731; color: #0a1f44; font-size: 18px; font-weight: 700; border-radius: 50px; padding: 12px 30px; border: none; transition: 0.3s; display: inline-flex; align-items: center; gap: 10px; }
+        .btn-exam:hover { background: #e0a800; color: #0a1f44; }
+        
+        /* ستايل الامتحان */
+        .question-box { background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 15px; border-left: 4px solid #1e3a8a; direction: ltr; text-align: left; }
+        .option-label { display: block; padding: 10px; background: #fff; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 8px; cursor: pointer; transition: 0.2s; direction: ltr; text-align: left; }
         .option-label:hover { background: #f0f4fa; border-color: #1e3a8a; }
         
-        .section-divider { border-bottom: 3px dashed #f7b731; margin: 40px 0; }
+        .exam-nav-btn { background: #f7b731; color: #0a1f44; font-size: 16px; font-weight: 700; border-radius: 50px; padding: 10px 30px; border: none; transition: 0.3s; }
+        .exam-nav-btn:hover { background: #e0a800; }
     </style>
 </head>
 <body>
@@ -60,17 +70,19 @@
         <!-- Header -->
         <div class="unit-header">
             <div class="watermark">Mr. Yasser Nofal Academy</div>
-            <h1>Unit 4: Save and Shine</h1>
+            <h1 class="en-text" style="text-align: center;">Unit 4: Save and Shine</h1>
             <p class="mb-0">أولى ثانوي - الترم الأول</p>
         </div>
 
         <!-- 1. القراءة (Reading) -->
         <div class="content-card">
             <h3><i class="fas fa-book-open text-warning"></i> Lesson 1: Go Green (Reading)</h3>
-            <p>After many years since the Industrial Revolution and the misuse of technology, the large-scale production of machines and automobiles has had harmful effects on the environment. These technologies have mainly caused damage in two ways: through <span class="highlight">air and water pollution</span>, and through the overuse of natural resources. For this reason, <span class="highlight">environmental concerns</span> have become a major issue across all industries.</p>
-            <p><strong>Why green?</strong> Green is more than just a color. "Going green" means making changes in the way individuals, organizations, and societies live and work so that their actions are more environmentally friendly. Today, "Go Green" has become a widely used <span class="highlight">slogan</span> in industry. Green manufacturing refers to producing goods in ways that do not harm the environment and that help preserve natural resources for future generations.</p>
-            <p>The concept of "green manufacturing" can be understood in two ways. First, it means producing environmentally friendly products by using renewable energy and clean technologies. Second, it refers to making the manufacturing process itself greener—reducing pollution and waste by cutting down on resource use, recycling, and reusing materials. This approach helps slow the <span class="highlight">depletion</span> of natural resources and reduces the amount of waste going into <span class="highlight">landfills</span>.</p>
-            <p>While the process may be costly and require strong commitment, many companies have already taken the <span class="highlight">initiative</span> to adopt green practices. One negative outcome of the Industrial Revolution is global warming, which has become a major topic of discussion in international forums and on social media. This is why many manufacturers are now working to transform their factories into eco-friendly production plants.</p>
+            <div class="en-text">
+                <p>After many years since the Industrial Revolution and the misuse of technology, the large-scale production of machines and automobiles has had harmful effects on the environment. These technologies have mainly caused damage in two ways: through <span class="highlight">air and water pollution</span>, and through the overuse of natural resources. For this reason, <span class="highlight">environmental concerns</span> have become a major issue across all industries.</p>
+                <p><strong>Why green?</strong> Green is more than just a color. "Going green" means making changes in the way individuals, organizations, and societies live and work so that their actions are more environmentally friendly. Today, "Go Green" has become a widely used <span class="highlight">slogan</span> in industry. Green manufacturing refers to producing goods in ways that do not harm the environment and that help preserve natural resources for future generations.</p>
+                <p>The concept of "green manufacturing" can be understood in two ways. First, it means producing environmentally friendly products by using renewable energy and clean technologies. Second, it refers to making the manufacturing process itself greener—reducing pollution and waste by cutting down on resource use, recycling, and reusing materials. This approach helps slow the <span class="highlight">depletion</span> of natural resources and reduces the amount of waste going into <span class="highlight">landfills</span>.</p>
+                <p>While the process may be costly and require strong commitment, many companies have already taken the <span class="highlight">initiative</span> to adopt green practices. One negative outcome of the Industrial Revolution is global warming, which has become a major topic of discussion in international forums and on social media. This is why many manufacturers are now working to transform their factories into eco-friendly production plants.</p>
+            </div>
         </div>
 
         <!-- 2. المفردات (Vocabulary) -->
@@ -81,14 +93,14 @@
                     <tr><th>Word</th><th>Meaning</th><th>Synonym / Antonym</th><th>Derivative</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>Environmental concerns</td><td>مخاوف بيئية</td><td>Synonym: worries</td><td>Environment (n)</td></tr>
-                    <tr><td>Slogan</td><td>شعار</td><td>Synonym: motto</td><td>-</td></tr>
-                    <tr><td>Depletion</td><td>استنزاف</td><td>Antonym: increase</td><td>Deplete (v)</td></tr>
-                    <tr><td>Landfills</td><td>مكبات النفايات</td><td>-</td><td>-</td></tr>
-                    <tr><td>Initiative</td><td>مبادرة</td><td>Synonym: action</td><td>Initiate (v)</td></tr>
-                    <tr><td>Eco-friendly</td><td>صديق للبيئة</td><td>Antonym: harmful</td><td>-</td></tr>
-                    <tr><td>Renewable</td><td>متجدد</td><td>Antonym: non-renewable</td><td>Renew (v)</td></tr>
-                    <tr><td>Sustainable</td><td>مستدام</td><td>Synonym: maintainable</td><td>Sustain (v)</td></tr>
+                    <tr><td class="en-text">Environmental concerns</td><td>مخاوف بيئية</td><td class="en-text">Synonym: worries</td><td class="en-text">Environment (n)</td></tr>
+                    <tr><td class="en-text">Slogan</td><td>شعار</td><td class="en-text">Synonym: motto</td><td>-</td></tr>
+                    <tr><td class="en-text">Depletion</td><td>استنزاف</td><td class="en-text">Antonym: increase</td><td class="en-text">Deplete (v)</td></tr>
+                    <tr><td class="en-text">Landfills</td><td>مكبات النفايات</td><td>-</td><td>-</td></tr>
+                    <tr><td class="en-text">Initiative</td><td>مبادرة</td><td class="en-text">Synonym: action</td><td class="en-text">Initiate (v)</td></tr>
+                    <tr><td class="en-text">Eco-friendly</td><td>صديق للبيئة</td><td class="en-text">Antonym: harmful</td><td>-</td></tr>
+                    <tr><td class="en-text">Renewable</td><td>متجدد</td><td class="en-text">Antonym: non-renewable</td><td class="en-text">Renew (v)</td></tr>
+                    <tr><td class="en-text">Sustainable</td><td>مستدام</td><td class="en-text">Synonym: maintainable</td><td class="en-text">Sustain (v)</td></tr>
                 </tbody>
             </table>
         </div>
@@ -97,18 +109,18 @@
         <div class="content-card">
             <h3><i class="fas fa-grammar text-warning"></i> Grammar: Verbs + Infinitive or -ing</h3>
             <ul class="list-group list-group-flush">
-                <li class="list-group-item"><strong>to + infinitive:</strong> decide, promise, refuse, hope. <em>(Example: Joury decided to eat fish for lunch.)</em></li>
-                <li class="list-group-item"><strong>verb + -ing:</strong> enjoy, avoid, mind, finish. <em>(Example: Sama enjoys reading short stories.)</em></li>
-                <li class="list-group-item"><strong>Without change in meaning:</strong> love, like, hate, prefer, start, begin, continue. <em>(Example: Rodayna began to study / studying.)</em></li>
-                <li class="list-group-item"><strong>With a difference in meaning:</strong> remember, forget, regret, stop, try. <em>(Example: Adam forgot to turn off the gas before going out.)</em></li>
+                <li class="list-group-item en-text"><strong>to + infinitive:</strong> decide, promise, refuse, hope. <em>(Example: Joury decided to eat fish for lunch.)</em></li>
+                <li class="list-group-item en-text"><strong>verb + -ing:</strong> enjoy, avoid, mind, finish. <em>(Example: Sama enjoys reading short stories.)</em></li>
+                <li class="list-group-item en-text"><strong>Without change in meaning:</strong> love, like, hate, prefer, start, begin, continue. <em>(Example: Rodayna began to study / studying.)</em></li>
+                <li class="list-group-item en-text"><strong>With a difference in meaning:</strong> remember, forget, regret, stop, try. <em>(Example: Adam forgot to turn off the gas before going out.)</em></li>
             </ul>
         </div>
 
         <!-- 4. الكتابة (Writing) -->
         <div class="content-card">
             <h3><i class="fas fa-pen text-warning"></i> Lesson 5: Formal Email Writing</h3>
-            <p><strong>Formal Email Template:</strong></p>
-            <div class="p-3 bg-light rounded border">
+            <div class="p-3 bg-light rounded border en-text">
+                <p><strong>Formal Email Template:</strong></p>
                 <p class="mb-1"><strong>Subject:</strong> [Clear and Professional Subject]</p>
                 <p class="mb-1">Dear [Title + Last Name],</p>
                 <p class="mb-1">I am writing to [state your purpose clearly].</p>
@@ -118,11 +130,22 @@
             </div>
         </div>
 
-        <!-- 5. الامتحان الشامل (Final Exam) -->
+        <!-- 5. الأزرار (PDF + Exam) -->
         <div class="content-card text-center mb-5">
-            <h3><i class="fas fa-file-alt text-warning"></i> Unit 4 Final Exam</h3>
-            <p class="lead">جاهز للاختبار الشامل؟ اختبر معلوماتك في الوحدة الرابعة الآن.</p>
-            <button class="btn-exam" onclick="startExam()">ابدأ الامتحان الشامل</button>
+            <h3><i class="fas fa-file-alt text-warning"></i> Unit 4 Materials</h3>
+            <p class="lead">جاهز للاختبار الشامل؟ حمل الملف أو ابدأ الامتحان الآن.</p>
+            
+            <div class="btn-actions">
+                <!-- زرار تحميل الـ PDF -->
+                <a href="#" class="btn-pdf" onclick="alert('هنا هيتم ربط ملف الـ PDF بتاع الوحدة'); return false;">
+                    <i class="fas fa-file-pdf"></i> تحميل ملف الشرح والأسئلة (PDF)
+                </a>
+                
+                <!-- زرار بدء الامتحان -->
+                <button class="btn-exam" onclick="startExam()">
+                    <i class="fas fa-play-circle"></i> ابدأ الامتحان التفاعلي
+                </button>
+            </div>
         </div>
 
         <!-- Exam Container (Hidden by default) -->
