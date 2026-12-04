@@ -1108,5 +1108,50 @@ document.addEventListener('DOMContentLoaded', showQ);
 </script>
 <!-- ===== LANG OFFLINE FIX - END ===== -->
 
+
+<style>
+#certBox { display:none; text-align:center; background:linear-gradient(135deg,#1e40af,#f59e0b); padding:20px; border-radius:20px; color:#fff; margin:20px 0; }
+#certBox .cert-inner { background:#fff; color:#1e40af; padding:25px; border-radius:15px; border:4px solid #f59e0b; }
+#certBox h3 { font-size:24px; margin:0 0 10px 0; }
+#certBox .cert-name { font-size:26px; font-weight:800; color:#92400e; margin:10px 0; }
+#certBox .cert-level { font-size:18px; font-weight:700; background:#dbeafe; padding:8px 16px; border-radius:10px; display:inline-block; }
+</style>
+<div id="certBox">
+  <div class="cert-inner">
+    <div style="font-size:32px;">🎓</div>
+    <h3>YASSER NOFAL ENGLISH ACADEMY</h3>
+    <p style="color:#666;">شهادة تحديد مستوى</p>
+    <p>يشهد أن الطالب / الطالبة</p>
+    <div class="cert-name" id="certName">اسم الطالب</div>
+    <p>قد أتم اختبار تحديد المستوى بنجاح</p>
+    <div class="cert-level" id="certLevel">المستوى: Beginner</div>
+    <p id="certDate" style="color:#666;margin-top:12px;"></p>
+    <button onclick="window.print()" style="background:#1e40af;color:#fff;padding:12px 25px;border:none;border-radius:12px;font-weight:700;cursor:pointer;margin-top:12px;box-shadow:0 6px 0 #1e3a8a;">تحميل / طباعة الشهادة 🖨️</button>
+    <br>
+    <a id="certWA" href="#" target="_blank" style="display:inline-block;margin-top:12px;background:#25D366;color:#fff;padding:10px 20px;border-radius:12px;text-decoration:none;font-weight:700;">احجز على واتساب 📱</a>
+  </div>
+</div>
+<script>
+function showCertificate(score, total){
+  let name = prompt('اكتب اسمك عشان نعملك الشهادة:');
+  if(!name) name = 'طالب الأكاديمية';
+  let perc = score/total*100;
+  let level = perc < 40 ? 'Beginner' : perc < 70 ? 'Intermediate' : 'Advanced';
+  document.getElementById('certName').textContent = name;
+  document.getElementById('certLevel').textContent = 'المستوى: ' + level + ' (' + score + '/' + total + ')';
+  document.getElementById('certDate').textContent = new Date().toLocaleDateString('ar-EG');
+  document.getElementById('certWA').href = 'https://wa.me/201001297414?text=' + encodeURIComponent('أنا ' + name + ' عملت اختبار تحديد المستوى وجبت ' + level + ' وعايز احجز');
+  let box = document.getElementById('certBox');
+  box.style.display = 'block';
+  box.scrollIntoView({behavior:'smooth'});
+  // حط الشهادة بعد الاختبار
+  let quiz = document.getElementById('quizBox') || document.querySelector('section');
+  if(quiz && quiz.parentNode) quiz.parentNode.appendChild(box);
+}
+// ربط الشهادة بنهاية الاختبار - لو فيه دالة finishQuiz
+let _oldFinish = window.finishQuiz;
+window.finishQuiz = function(s,t){ if(_oldFinish) _oldFinish(s,t); showCertificate(s,t); };
+</script>
+
 </body>
 </html>
