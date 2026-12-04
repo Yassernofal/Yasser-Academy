@@ -1219,8 +1219,7 @@ function renderWord(){
   });
 }
 function nextWord(){ wi=(wi+1)%words.length; renderWord(); }
-document.addEventListener('DOMContentLoaded', renderWord);
-setTimeout(renderWord, 500);
+setTimeout(renderWord, 300); setTimeout(renderWord, 1000); setTimeout(renderWord, 2000); renderWord();
 </script>
 
 </body>
