@@ -1243,5 +1243,40 @@ setTimeout(function(){
 }, 800);
 </script>
 
+
+<script>
+let gameWords = [
+  {w:'Brave', opts:['شجاع','خائف','حزين'], ans:0},
+  {w:'Happy', opts:['حزين','سعيد','غاضب'], ans:1},
+  {w:'Fast', opts:['بطيء','سريع','كبير'], ans:1},
+  {w:'Smart', opts:['ذكي','غبي','طويل'], ans:0},
+  {w:'Kind', opts:['لطيف','قاسي','بارد'], ans:0}
+];
+let gameIdx = 0;
+function showGameWord(){
+  let cur = gameWords[gameIdx];
+  document.getElementById('gameWord').textContent = cur.w;
+  document.getElementById('gameMsg').textContent = '';
+  let box = document.getElementById('gameOptions');
+  box.innerHTML = '';
+  cur.opts.forEach(function(o,i){
+    let b = document.createElement('button');
+    b.textContent = o;
+    b.style.cssText = 'display:block;width:100%;padding:12px;margin:8px 0;border:2px solid #f59e0b;border-radius:12px;background:#fef3c7;color:#92400e;font-size:16px;font-weight:600;cursor:pointer;';
+    b.onclick = function(){
+      let msg = document.getElementById('gameMsg');
+      if(i===cur.ans){ msg.textContent='✅ صح! +10 نقط'; msg.style.color='green'; }
+      else { msg.textContent='❌ غلط! الصح هو: '+cur.opts[cur.ans]; msg.style.color='red'; }
+    };
+    box.appendChild(b);
+  });
+}
+function nextWord(){
+  gameIdx = (gameIdx+1) % gameWords.length;
+  showGameWord();
+}
+setTimeout(showGameWord, 500);
+</script>
+
 </body>
 </html>
