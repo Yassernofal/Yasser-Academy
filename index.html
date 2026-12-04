@@ -922,7 +922,7 @@ function showQ(){
   let box=document.getElementById('q-options'); box.innerHTML='';
   qq.opts.forEach((op,idx)=>{
     let b=document.createElement('button');
-    b.textContent=op; b.style.cssText='display:block;width:100%;text-align:left;padding:12px 18px;margin:8px 0;border:2px solid #f59e0b;border-radius:12px;background:#fef3c7;color:#92400e;font-weight:600;cursor:pointer;font-size:16px;';
+    b.textContent=op; b.style.cssText='display:block;width:100%;text-align:left;padding:12px 18px;margin:8px 0;border:2px solid #f59e0b;border-radius:12px;background:#fef3c7;color:#92400e;font-weight:600;box-shadow:0 4px 10px rgba(245,158,11,0.35);transform:translateY(0);cursor:pointer;font-size:16px;';
     b.onclick=()=>{ if(idx===qq.a) score++; qi++; showQ(); };
     box.appendChild(b);
   });
