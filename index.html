@@ -946,7 +946,7 @@ function showQ(){
   qq.opts.forEach((op,idx)=>{
     let b=document.createElement('button');
     b.textContent=op; b.style.cssText='display:block;width:100%;text-align:left;padding:12px 18px;margin:8px 0;border:2px solid #f59e0b;border-radius:12px;background:#fef3c7;color:#92400e;font-weight:600;box-shadow:0 4px 10px rgba(245,158,11,0.35);transform:translateY(0);cursor:pointer;font-size:16px;';
-    b.onclick=()=>{ if(idx===qq.a) score++; qi++; showQ(); };
+    b.onclick=()=>{ if(window._answered) return; window._answered = true; if(idx===qq.a) score++; qi++; showQ(); };
     box.appendChild(b);
   });
 }
@@ -1210,7 +1210,7 @@ function renderWord(){
   cur.opts.forEach((o,i)=>{
     let b=document.createElement('button');
     b.textContent=o; b.style.cssText='display:block;width:100%;padding:12px;margin:8px 0;border:2px solid #f59e0b;border-radius:12px;background:#fef3c7;color:#92400e;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 4px 0 #d97706;';
-    b.onclick=()=>{
+    b.onclick=()=>{ if(window._answered) return; window._answered = true;
       if(i===cur.ans){ score+=10; localStorage.setItem('yasserScore', score); document.getElementById('gameMsg').textContent='✅ صح! +10 نقط'; document.getElementById('gameMsg').style.color='#16a34a'; b.style.background='#bbf7d0'; }
       else { document.getElementById('gameMsg').textContent='❌ غلط! الصح هو: '+cur.opts[cur.ans]; document.getElementById('gameMsg').style.color='#dc2626'; b.style.background='#fecaca'; }
       document.getElementById('gameScore').textContent=score; document.getElementById('lbScore').textContent=score;
@@ -1218,7 +1218,7 @@ function renderWord(){
     box.appendChild(b);
   });
 }
-function nextWord(){ wi=(wi+1)%words.length; renderWord(); }
+function nextWord(){ window._answered = false; wi=(wi+1)%words.length; renderWord(); }
 setTimeout(renderWord, 300); setTimeout(renderWord, 1000); setTimeout(renderWord, 2000); renderWord();
 </script>
 
@@ -1233,7 +1233,7 @@ setTimeout(function(){
     let b = document.createElement('button');
     b.textContent = o;
     b.style.cssText = 'display:block;width:100%;padding:12px;margin:8px 0;border:2px solid #f59e0b;border-radius:12px;background:#fef3c7;color:#92400e;font-size:16px;font-weight:600;cursor:pointer;';
-    b.onclick = function(){ if(this.disabled) return; this.disabled = true; let allBtns = this.parentElement.querySelectorAll('button'); allBtns.forEach(function(x){ x.disabled = true; x.style.opacity='0.7'; x.style.cursor='not-allowed'; });
+    b.onclick = function(){ if(window._answered) return; window._answered = true; if(this.disabled) return; this.disabled = true; let allBtns = this.parentElement.querySelectorAll('button'); allBtns.forEach(function(x){ x.disabled = true; x.style.opacity='0.7'; x.style.cursor='not-allowed'; });
       let msg = document.getElementById('gameMsg');
       if(i===0){ msg.textContent='✅ صح! +10 نقط'; msg.style.color='green'; }
       else { msg.textContent='❌ غلط! الصح هو: شجاع'; msg.style.color='red'; }
@@ -1253,7 +1253,7 @@ let gameWords = [
   {w:'Kind', opts:['لطيف','قاسي','بارد'], ans:0}
 ];
 let gameIdx = 0;
-function showGameWord(){
+function showGameWord(){ window._answered = false;
   let cur = gameWords[gameIdx];
   document.getElementById('gameWord').textContent = cur.w;
   document.getElementById('gameMsg').textContent = '';
@@ -1263,7 +1263,7 @@ function showGameWord(){
     let b = document.createElement('button');
     b.textContent = o;
     b.style.cssText = 'display:block;width:100%;padding:12px;margin:8px 0;border:2px solid #f59e0b;border-radius:12px;background:#fef3c7;color:#92400e;font-size:16px;font-weight:600;cursor:pointer;';
-    b.onclick = function(){
+    b.onclick = function(){ if(window._answered) return; window._answered = true;
       let msg = document.getElementById('gameMsg');
       if(i===cur.ans){ window.gameScore = (parseInt(window.gameScore||0)+10); document.getElementById('gameScore').textContent = window.gameScore; let lb = document.getElementById('lbScore'); if(lb) lb.textContent = String(window.gameScore); let board = document.getElementById('leaderBoard'); if(board) board.innerHTML = '1. You - ' + window.gameScore + ' points'; msg.textContent='✅ صح! +10 نقط - نقطك: '+window.gameScore; msg.style.color='green'; }
       else { msg.textContent='❌ غلط! الصح هو: '+cur.opts[cur.ans]; msg.style.color='red'; }
@@ -1271,7 +1271,7 @@ function showGameWord(){
     box.appendChild(b);
   });
 }
-function nextWord(){
+function nextWord(){ window._answered = false;
   gameIdx = (gameIdx+1) % gameWords.length;
   showGameWord();
 }
