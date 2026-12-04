@@ -765,6 +765,66 @@
 
 
 <!-- ===== PRICING - START ===== -->
+
+<!-- ===== LEVEL TEST - START ===== -->
+<section id="level-test" style="padding:60px 20px;background:#f8fafc;text-align:center;">
+  <h2 style="font-size:32px;margin-bottom:10px;">🎯 اختبر مستواك في الإنجليزية</h2>
+  <p style="color:#64748b;margin-bottom:30px;">جاوب 10 أسئلة واعرف مستواك الحقيقي في دقيقة</p>
+  <div id="quiz-box" style="max-width:600px;margin:0 auto;background:#fff;padding:30px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.08);text-align:right;">
+    <div id="q-text" style="font-size:20px;font-weight:bold;margin-bottom:20px;"></div>
+    <div id="q-options"></div>
+    <div id="q-progress" style="margin-top:20px;color:#94a3b8;font-size:14px;"></div>
+  </div>
+  <div id="quiz-result" style="display:none;max-width:600px;margin:20px auto;background:#0a2540;color:#fff;padding:30px;border-radius:20px;">
+    <h3 id="result-level" style="font-size:28px;color:#f59e0b;"></h3>
+    <p id="result-text" style="margin:15px 0;"></p>
+    <a href="https://wa.me/201000000000?text=أنا عملت اختبار تحديد المستوى وعايز احجز" target="_blank" style="display:inline-block;background:#25D366;color:#fff;padding:12px 25px;border-radius:50px;text-decoration:none;font-weight:bold;">احجز على حسب مستواك على واتساب</a>
+    <br><br>
+    <button onclick="restartQuiz()" style="background:transparent;border:1px solid #fff;color:#fff;padding:8px 20px;border-radius:50px;cursor:pointer;">عيد الاختبار</button>
+  </div>
+</section>
+<script>
+const questions = [
+  {q:'I ___ a teacher.', opts:['am','is','are'], a:0},
+  {q:'She ___ to school every day.', opts:['go','goes','going'], a:1},
+  {q:'They ___ playing football now.', opts:['is','are','was'], a:1},
+  {q:'I have ___ money.', opts:['some','any','much'], a:0},
+  {q:'This book is ___ than that one.', opts:['good','better','best'], a:1},
+  {q:'If I ___ time, I will travel.', opts:['have','has','had'], a:0},
+  {q:'He has lived here ___ 2010.', opts:['since','for','from'], a:0},
+  {q:'The lesson ___ by the teacher yesterday.', opts:['explained','was explained','is explained'], a:1},
+  {q:'I wish I ___ speak English fluently.', opts:['can','could','am'], a:1},
+  {q:'By next year, I ___ English for 3 years.', opts:['will study','will have studied','study'], a:1},
+];
+let qi=0, score=0;
+function showQ(){
+  if(qi>=questions.length){ showResult(); return; }
+  let qq=questions[qi];
+  document.getElementById('q-text').textContent = (qi+1)+'. '+qq.q;
+  document.getElementById('q-progress').textContent = 'السؤال '+(qi+1)+' من '+questions.length;
+  let box=document.getElementById('q-options'); box.innerHTML='';
+  qq.opts.forEach((op,idx)=>{
+    let b=document.createElement('button');
+    b.textContent=op; b.style.cssText='display:block;width:100%;text-align:right;padding:12px 15px;margin:8px 0;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;cursor:pointer;font-size:16px;';
+    b.onclick=()=>{ if(idx===qq.a) score++; qi++; showQ(); };
+    box.appendChild(b);
+  });
+}
+function showResult(){
+  document.getElementById('quiz-box').style.display='none';
+  let r=document.getElementById('quiz-result'); r.style.display='block';
+  let lvl='', txt='';
+  if(score<=3){ lvl='مستواك A1 - مبتدئ 🌱'; txt='انت محتاج تبدأ من الصفر معانا، ودي أحسن بداية. باقة البداية هتكون مناسبة ليك.'; }
+  else if(score<=6){ lvl='مستواك A2 - متوسط ✨'; txt='عندك أساس كويس، محتاج تقوية في الجرامر والكلمات. باقة التفوق هتكون مناسبة ليك.'; }
+  else if(score<=8){ lvl='مستواك B1 - فوق المتوسط 🔥'; txt='مستواك كويس جداً، محتاج شغل على المحادثة والكتابة. باقة التفوق هتوصلك للاحتراف.'; }
+  else { lvl='مستواك B2 - متقدم 👑'; txt='ممتاز! انت قريب من الاحتراف، محتاج مراجعات متقدمة وامتحانات.'; }
+  document.getElementById('result-level').textContent = lvl + ' (' + score + '/10)';
+  document.getElementById('result-text').textContent = txt;
+}
+function restartQuiz(){ qi=0; score=0; document.getElementById('quiz-box').style.display='block'; document.getElementById('quiz-result').style.display='none'; showQ(); }
+document.addEventListener('DOMContentLoaded', showQ);
+</script>
+<!-- ===== LEVEL TEST - END ===== -->
 <section id="pricing" dir="rtl" style="padding:60px 15px; background:#f0f4fa; text-align:center;">
   <div style="max-width:1100px; margin:auto;">
     <h2 style="color:#0a1f44;">💰 خطط الاسعار</span></h2>
