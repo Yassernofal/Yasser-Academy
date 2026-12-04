@@ -1265,7 +1265,7 @@ function showGameWord(){
     b.style.cssText = 'display:block;width:100%;padding:12px;margin:8px 0;border:2px solid #f59e0b;border-radius:12px;background:#fef3c7;color:#92400e;font-size:16px;font-weight:600;cursor:pointer;';
     b.onclick = function(){
       let msg = document.getElementById('gameMsg');
-      if(i===cur.ans){ window.gameScore = (window.gameScore||0)+10; document.getElementById('gameScore').textContent = window.gameScore; document.getElementById('lbScore').textContent = window.gameScore; msg.textContent='✅ صح! +10 نقط - نقطك: '+window.gameScore; msg.style.color='green'; }
+      if(i===cur.ans){ window.gameScore = (parseInt(window.gameScore||0)+10); document.getElementById('gameScore').textContent = window.gameScore; let lb = document.getElementById('lbScore'); if(lb) lb.textContent = String(window.gameScore); let board = document.getElementById('leaderBoard'); if(board) board.innerHTML = '1. You - ' + window.gameScore + ' points'; msg.textContent='✅ صح! +10 نقط - نقطك: '+window.gameScore; msg.style.color='green'; }
       else { msg.textContent='❌ غلط! الصح هو: '+cur.opts[cur.ans]; msg.style.color='red'; }
     };
     box.appendChild(b);
