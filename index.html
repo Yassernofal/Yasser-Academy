@@ -1222,5 +1222,26 @@ function nextWord(){ wi=(wi+1)%words.length; renderWord(); }
 setTimeout(renderWord, 300); setTimeout(renderWord, 1000); setTimeout(renderWord, 2000); renderWord();
 </script>
 
+
+<script>
+setTimeout(function(){
+  let box = document.getElementById('gameOptions');
+  if(!box) return;
+  if(box.innerHTML.trim() !== '') return;
+  let opts = ['شجاع','خائف','حزين'];
+  opts.forEach(function(o, i){
+    let b = document.createElement('button');
+    b.textContent = o;
+    b.style.cssText = 'display:block;width:100%;padding:12px;margin:8px 0;border:2px solid #f59e0b;border-radius:12px;background:#fef3c7;color:#92400e;font-size:16px;font-weight:600;cursor:pointer;';
+    b.onclick = function(){
+      let msg = document.getElementById('gameMsg');
+      if(i===0){ msg.textContent='✅ صح! +10 نقط'; msg.style.color='green'; }
+      else { msg.textContent='❌ غلط! الصح هو: شجاع'; msg.style.color='red'; }
+    };
+    box.appendChild(b);
+  });
+}, 800);
+</script>
+
 </body>
 </html>
