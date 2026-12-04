@@ -917,12 +917,12 @@ let qi=0, score=0;
 function showQ(){
   if(qi>=questions.length){ showResult(); return; }
   let qq=questions[qi];
-  document.getElementById('q-text').textContent = (qi+1)+'. '+qq.q;
+  document.getElementById('q-text').style.cssText='direction:ltr;text-align:left;font-size:18px;font-weight:700;color:#1e40af;background:#dbeafe;padding:14px 18px;border-radius:12px;display:block;margin-bottom:12px;'; document.getElementById('q-text').textContent = (qi+1)+'. '+qq.q;
   document.getElementById('q-progress').textContent = 'السؤال '+(qi+1)+' من '+questions.length;
   let box=document.getElementById('q-options'); box.innerHTML='';
   qq.opts.forEach((op,idx)=>{
     let b=document.createElement('button');
-    b.textContent=op; b.style.cssText='display:block;width:100%;text-align:right;padding:12px 15px;margin:8px 0;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;cursor:pointer;font-size:16px;';
+    b.textContent=op; b.style.cssText='display:block;width:100%;text-align:left;padding:12px 18px;margin:8px 0;border:2px solid #f59e0b;border-radius:12px;background:#fef3c7;color:#92400e;font-weight:600;cursor:pointer;font-size:16px;';
     b.onclick=()=>{ if(idx===qq.a) score++; qi++; showQ(); };
     box.appendChild(b);
   });
