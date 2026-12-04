@@ -1174,5 +1174,54 @@ let _oldFinish = window.finishQuiz;
 window.finishQuiz = function(s,t){ if(_oldFinish) _oldFinish(s,t); showCertificate(s,t); };
 </script>
 
+
+<section id="wordGame" style="padding:30px 15px; text-align:center; background:linear-gradient(135deg,#dbeafe,#fef3c7); border-radius:20px; margin:20px 0;">
+  <h2 style="color:#1e40af; font-size:26px;">🎮 Daily Word Game - لعبة الكلمة اليومية</h2>
+  <p style="color:#666;">اجمع نقط كل يوم وادخل لوحة الشرف!</p>
+  <div style="background:#fff; padding:20px; border-radius:15px; border:3px solid #f59e0b; max-width:500px; margin:15px auto; box-shadow:0 10px 20px rgba(0,0,0,0.12);">
+    <div style="font-size:14px; color:#92400e; font-weight:700;">🏆 نقطك: <span id="gameScore">0</span> | 🔥 كلمة اليوم</div>
+    <div id="gameWord" style="font-size:34px; font-weight:900; color:#1e40af; margin:12px 0; letter-spacing:2px;">Brave</div>
+    <p style="color:#333;">What is the meaning of this word?</p>
+    <div id="gameOptions"></div>
+    <p id="gameMsg" style="font-weight:700; margin-top:12px;"></p>
+    <button onclick="nextWord()" style="background:#1e40af;color:#fff;padding:12px 25px;border:none;border-radius:12px;font-weight:700;cursor:pointer;margin-top:10px;box-shadow:0 6px 0 #1e3a8a;">Next Word ➡</button>
+  </div>
+  <div style="background:#fff; padding:15px; border-radius:12px; max-width:500px; margin:10px auto;">
+    <h3 style="color:#92400e;">🏆 لوحة الشرف</h3>
+    <div id="leaderBoard" style="text-align:left;">1. You - <span id="lbScore">0</span> points</div>
+  </div>
+</section>
+<script>
+let words = [
+  {w:'Brave', opts:['شجاع','خائف','حزين'], ans:0},
+  {w:'Happy', opts:['حزين','سعيد','غاضب'], ans:1},
+  {w:'Fast', opts:['بطيء','سريع','كبير'], ans:1},
+  {w:'Smart', opts:['ذكي','غبي','طويل'], ans:0},
+  {w:'Kind', opts:['لطيف','قاسي','بارد'], ans:0}
+];
+let wi = 0; let score = parseInt(localStorage.getItem('yasserScore')||'0');
+function renderWord(){
+  document.getElementById('gameScore').textContent = score;
+  document.getElementById('lbScore').textContent = score;
+  let cur = words[wi];
+  document.getElementById('gameWord').textContent = cur.w;
+  document.getElementById('gameMsg').textContent = '';
+  let box = document.getElementById('gameOptions'); box.innerHTML='';
+  cur.opts.forEach((o,i)=>{
+    let b=document.createElement('button');
+    b.textContent=o; b.style.cssText='display:block;width:100%;padding:12px;margin:8px 0;border:2px solid #f59e0b;border-radius:12px;background:#fef3c7;color:#92400e;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 4px 0 #d97706;';
+    b.onclick=()=>{
+      if(i===cur.ans){ score+=10; localStorage.setItem('yasserScore', score); document.getElementById('gameMsg').textContent='✅ صح! +10 نقط'; document.getElementById('gameMsg').style.color='#16a34a'; b.style.background='#bbf7d0'; }
+      else { document.getElementById('gameMsg').textContent='❌ غلط! الصح هو: '+cur.opts[cur.ans]; document.getElementById('gameMsg').style.color='#dc2626'; b.style.background='#fecaca'; }
+      document.getElementById('gameScore').textContent=score; document.getElementById('lbScore').textContent=score;
+    };
+    box.appendChild(b);
+  });
+}
+function nextWord(){ wi=(wi+1)%words.length; renderWord(); }
+document.addEventListener('DOMContentLoaded', renderWord);
+setTimeout(renderWord, 500);
+</script>
+
 </body>
 </html>
