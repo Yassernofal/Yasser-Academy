@@ -306,6 +306,28 @@
 }
 </style>
 
+
+<style>
+/* تكبير خط اختبار تحديد المستوى وتظبيط اتجاه الانجليزي */
+.level-test-question, .quiz-question, [class*="level"] h3, [class*="quiz"] h3 {
+  font-size: 18px !important;
+  line-height: 1.8 !important;
+  direction: ltr !important;
+  text-align: left !important;
+}
+.level-test-option, .quiz-option, [class*="level"] label, [class*="quiz"] label {
+  font-size: 16px !important;
+  line-height: 1.7 !important;
+  direction: ltr !important;
+  text-align: left !important;
+}
+/* السؤال بالعربي يفضل من اليمين، والانجليزي من الشمال */
+.level-test-question span[lang="en"], .quiz-question span[lang="en"] {
+  direction: ltr !important;
+  display: inline-block;
+}
+</style>
+
 </head>
 <body>
 
