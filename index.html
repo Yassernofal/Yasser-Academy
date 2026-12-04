@@ -940,13 +940,13 @@ let qi=0, score=0;
 function showQ(){
   if(qi>=questions.length){ showResult(); return; }
   let qq=questions[qi];
-  document.getElementById('nextQuizBtn')?.remove(); document.getElementById('q-text').style.cssText='direction:ltr;text-align:left;font-size:18px;font-weight:700;color:#1e40af;background:#dbeafe;padding:14px 18px;border-radius:12px;display:block;margin-bottom:12px;'; document.getElementById('q-text').textContent = (qi+1)+'. '+qq.q;
+  document.getElementById('q-text').style.cssText='direction:ltr;text-align:left;font-size:18px;font-weight:700;color:#1e40af;background:#dbeafe;padding:14px 18px;border-radius:12px;display:block;margin-bottom:12px;'; document.getElementById('q-text').textContent = (qi+1)+'. '+qq.q;
   document.getElementById('q-progress').textContent = 'السؤال '+(qi+1)+' من '+questions.length;
   let box=document.getElementById('q-options'); box.innerHTML='';
   qq.opts.forEach((op,idx)=>{
     let b=document.createElement('button');
     b.textContent=op; b.style.cssText='display:block;width:100%;text-align:left;padding:12px 18px;margin:8px 0;border:2px solid #f59e0b;border-radius:12px;background:#fef3c7;color:#92400e;font-weight:600;box-shadow:0 4px 10px rgba(245,158,11,0.35);transform:translateY(0);cursor:pointer;font-size:16px;';
-    b.onclick=()=>{ window._selectedAns = b.textContent; document.querySelectorAll('#quizBox button').forEach(x=>{ x.style.outline=''; x.style.background='#fef3c7'; }); b.style.outline='3px solid #1e40af'; b.style.background='#fde68a'; document.getElementById('nextQuizBtn').disabled=false; document.getElementById('nextQuizBtn').style.opacity='1'; return; if(false){ if(idx===qq.a) score++; qi++; showQ(); };
+    b.onclick=()=>{ if(idx===qq.a) score++; qi++; showQ(); };
     box.appendChild(b);
   });
 }
@@ -1107,28 +1107,6 @@ document.addEventListener('DOMContentLoaded', showQ);
   });
 </script>
 <!-- ===== LANG OFFLINE FIX - END ===== -->
-
-
-<script>
-document.addEventListener('click', function(e){
-  if(e.target && e.target.id==='nextQuizBtn'){
-    let btn = e.target;
-    // لاقي السؤال الحالي من q-text وروح للي بعده
-    if(window._selectedAns){
-      // شغل نفس دالة الانتقال اللي كانت بتشتغل لما تدوس على الاختيار
-      let evt = new CustomEvent('quizNext', {detail: window._selectedAns});
-      document.dispatchEvent(evt);
-      window._selectedAns = null;
-      btn.disabled = true; btn.style.opacity='0.5';
-      // حاول تنادي دالة showQ التالية لو موجودة
-      if(typeof showQ==='function'){
-        let cur = parseInt(btn.getAttribute('data-cur')||'0');
-        showQ(cur+1); btn.setAttribute('data-cur', cur+1);
-      }
-    }
-  }
-});
-</script>
 
 </body>
 </html>
