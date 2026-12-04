@@ -880,5 +880,33 @@
 </section>
 <!-- ===== PRICING - END ===== -->
 
+
+<!-- ===== LANG OFFLINE FIX - START ===== -->
+<script>
+  let currentLang = 'ar';
+  function switchLangOffline() {
+    currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-ar]').forEach(el => {
+      if (el.getAttribute('data-' + currentLang)) {
+        el.textContent = el.getAttribute('data-' + currentLang);
+      }
+    });
+    localStorage.setItem('site-lang', currentLang);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const btns = document.querySelectorAll('button, a');
+    btns.forEach(b => {
+      if (b.textContent.includes('EN') || b.textContent.includes('عربي') || b.textContent.includes('English') || b.textContent.includes('العربية')) {
+        b.addEventListener('click', (e) => { e.preventDefault(); switchLangOffline(); });
+      }
+    });
+    const saved = localStorage.getItem('site-lang');
+    if (saved && saved !== currentLang) switchLangOffline();
+  });
+</script>
+<!-- ===== LANG OFFLINE FIX - END ===== -->
+
 </body>
 </html>
