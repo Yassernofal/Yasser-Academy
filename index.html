@@ -1233,7 +1233,7 @@ setTimeout(function(){
     let b = document.createElement('button');
     b.textContent = o;
     b.style.cssText = 'display:block;width:100%;padding:12px;margin:8px 0;border:2px solid #f59e0b;border-radius:12px;background:#fef3c7;color:#92400e;font-size:16px;font-weight:600;cursor:pointer;';
-    b.onclick = function(){
+    b.onclick = function(){ if(this.disabled) return; this.disabled = true; let allBtns = this.parentElement.querySelectorAll('button'); allBtns.forEach(function(x){ x.disabled = true; x.style.opacity='0.7'; x.style.cursor='not-allowed'; });
       let msg = document.getElementById('gameMsg');
       if(i===0){ msg.textContent='✅ صح! +10 نقط'; msg.style.color='green'; }
       else { msg.textContent='❌ غلط! الصح هو: شجاع'; msg.style.color='red'; }
