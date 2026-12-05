@@ -426,7 +426,18 @@ button:active, .btn:active {
 </style>
 
 </head>
-<body>
+<body id="top">
+
+<nav id="globalNav" style="position:sticky;top:0;z-index:999;background:#1e40af;padding:10px 8px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;box-shadow:0 4px 12px rgba(0,0,0,0.25);">
+  <a href="#top" style="background:#fff;color:#1e40af;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;">🏠 الرئيسية</a>
+  <a href="#levelTestReal" style="background:#f59e0b;color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;">🎯 اختبار المستوى</a>
+  <a href="#wordGame" style="background:#fff;color:#1e40af;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;">🎮 لعبة الكلمات</a>
+  <a href="#mistakeDay" style="background:#fff;color:#1e40af;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;">📚 غلطة اليوم</a>
+  <a href="#testimonials" style="background:#fff;color:#1e40af;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;">⭐ آراء الطلبة</a>
+  <a href="#pricing" style="background:#fff;color:#1e40af;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;">💰 الأسعار</a>
+  <a href="#contact" style="background:#25D366;color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;">📞 تواصل معنا</a>
+</nav>
+
 
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-custom">
@@ -1112,7 +1123,7 @@ document.addEventListener('DOMContentLoaded', showQ);
 
 
 <section style="padding:30px 15px; text-align:center; background:#fff; border-radius:20px; margin:20px 0; border:3px solid #1e40af;">
-  <h2 style="color:#1e40af; font-size:26px;">📚 غلطة اليوم - Mistake of the Day</h2>
+  <h2 style="color:#1e40af; font-size:26px;">📚 غلطة اليوم - <span id="mistakeDay"></span>Mistake of the Day</h2>
   <div style="max-width:550px; margin:15px auto; text-align:left; direction:ltr;">
     <div style="background:#fee2e2; border:2px solid #dc2626; padding:14px 18px; border-radius:12px; margin-bottom:12px;">
       <span style="font-size:20px;">❌</span> <span style="font-size:18px; font-weight:700; color:#991b1b; direction:ltr;">I am agree with you</span>
