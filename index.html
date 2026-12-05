@@ -39,16 +39,24 @@ h1{font-size:30px;margin:12px 0 5px 0;letter-spacing:1px;}
 .logo-center{position:absolute;top:65px;left:50%;transform:translateX(-50%);animation:logoMove2 3s ease-in-out infinite;}
 @media(max-width:500px){.flags-box{width:270px;height:210px;}.silkFlag{width:64px;height:42px;}}
 </style>
+<style>
+@keyframes silkWave2{0%,100%{transform:perspective(400px) rotateY(-14deg) rotate( -2deg) scale(1);}50%{transform:perspective(400px) rotateY(14deg) rotate(2deg) scale(1.06);}}
+@keyframes spinLogo{0%{transform:rotateY(0deg);}100%{transform:rotateY(360deg);}}
+@keyframes titleGlow{0%,100%{filter:brightness(1);}50%{filter:brightness(1.35); transform:scale(1.02);}}
+.silk{animation:silkWave2 2s ease-in-out infinite !important; transform-origin:center;}
+.spin-logo{animation:spinLogo 6s linear infinite !important;}
+.title-move{animation:titleGlow 3s ease-in-out infinite !important;}
+</style>
 </head>
 <body>
 
 <div style="text-align:center;margin-top:18px;">
-  <img src="https://flagcdn.com/w320/eg.png" style="width:80px;height:54px;border-radius:6px;border:2px solid #fff;box-shadow:0 5px 12px rgba(0,0,0,0.4);display:inline-block;" alt="Egypt">
+  <img src="https://flagcdn.com/w320/eg.png" class="silk" style="width:80px;height:54px;border-radius:6px;border:2px solid #fff;box-shadow:0 5px 12px rgba(0,0,0,0.4);" alt="Egypt">
 </div>
 <div style="display:flex;justify-content:center;align-items:center;gap:18px;margin:12px 0;">
-  <img src="https://flagcdn.com/w320/gb-eng.png" style="width:70px;height:46px;border-radius:6px;border:2px solid #fff;box-shadow:0 5px 12px rgba(0,0,0,0.4);" alt="England">
+  <img src="https://flagcdn.com/w320/gb-eng.png" class="silk" style="width:70px;height:46px;border-radius:6px;border:2px solid #fff;box-shadow:0 5px 12px rgba(0,0,0,0.4);animation-delay:0.3s;" alt="England">
   <span style="font-size:28px;">⭐</span>
-  <img src="https://flagcdn.com/w320/us.png" style="width:70px;height:46px;border-radius:6px;border:2px solid #fff;box-shadow:0 5px 12px rgba(0,0,0,0.4);" alt="USA">
+  <img src="https://flagcdn.com/w320/us.png" class="silk" style="width:70px;height:46px;border-radius:6px;border:2px solid #fff;box-shadow:0 5px 12px rgba(0,0,0,0.4);animation-delay:0.6s;" alt="USA">
 </div>
 
 <img src="assets/images/logo.png" class="logo" alt="Logo">
