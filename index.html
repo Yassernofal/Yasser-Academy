@@ -28,14 +28,20 @@ h1{font-size:30px;margin:12px 0 5px 0;letter-spacing:1px;}
 .flags-row{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:20px;flex-wrap:wrap;}
 @media(max-width:500px){.flag{width:52px;height:34px;}}
 </style>
+<style>
+@keyframes silkWave{0%,100%{transform:perspective(300px) rotateY(-12deg) rotateX(2deg) scale(1);}25%{transform:perspective(300px) rotateY(8deg) rotateX(-3deg) scale(1.03);}50%{transform:perspective(300px) rotateY(12deg) rotateX(3deg) scale(1.05);}75%{transform:perspective(300px) rotateY(-8deg) rotateX(-2deg) scale(1.02);}}
+@keyframes logoMove2{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-6px) rotate(1deg);}}
+.silkFlag{width:78px;height:52px;border-radius:4px;box-shadow:0 8px 18px rgba(0,0,0,0.45), inset 0 0 18px rgba(255,255,255,0.35);animation:silkWave 2.2s ease-in-out infinite;border:1px solid rgba(255,255,255,0.6);object-fit:cover;}
+.flags-box{position:relative;width:300px;height:230px;margin:18px auto 5px auto;}
+.flag-egypt{position:absolute;top:0;left:50%;transform:translateX(-50%);}
+.flag-usa{position:absolute;top:90px;right:0;}
+.flag-eng{position:absolute;top:90px;left:0;}
+.logo-center{position:absolute;top:65px;left:50%;transform:translateX(-50%);animation:logoMove2 3s ease-in-out infinite;}
+@media(max-width:500px){.flags-box{width:270px;height:210px;}.silkFlag{width:64px;height:42px;}}
+</style>
 </head>
 <body>
-<div class="flags-row">
-  <img src="https://flagcdn.com/w160/eg.png" class="flag" alt="Egypt" title="Egypt - مصر">
-  <img src="assets/images/logo.png" class="logo logo-move" alt="Logo">
-  <img src="https://flagcdn.com/w160/gb-eng.png" class="flag" style="animation-delay:0.3s;" alt="England" title="England - انجلترا">
-  <img src="https://flagcdn.com/w160/us.png" class="flag" style="animation-delay:0.6s;" alt="USA" title="USA - امريكا">
-</div>
+
 <h1 style="font-family:'Algerian', 'Pirata One', serif; font-size:clamp(36px, 10vw, 64px) !important; font-weight:400; line-height:1.15; margin:15px 0 5px 0; text-align:center; background:linear-gradient(180deg,#fffbe6 0%, #fef3c7 15%, #fde68a 30%, #f59e0b 50%, #d97706 65%, #92400e 80%, #fde68a 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 2px 0 #7c2d12) drop-shadow(0 4px 0 #451a03) drop-shadow(0 8px 15px rgba(0,0,0,0.6)); letter-spacing:1px;">MR. YASSER NOFAL<br>ENGLISH ACADEMY</h1>
   <h2 style="font-family:'KacstTitleL','Aref Ruqaa','Amiri',serif; font-size:clamp(34px, 10vw, 56px); font-weight:700; color:#fff; margin:8px 0; text-align:center; line-height:1.4; text-shadow:0 3px 0 #b45309, 0 6px 0 #92400e, 0 10px 22px rgba(0,0,0,0.6);">أكاديمية مستر ياسر نوفل</h2>
   <p style="font-family:'Chessmaster7000','Algerian',serif; font-size:clamp(16px, 4.5vw, 22px); color:#fff; font-weight:700; margin:5px 0 15px 0; text-align:center; letter-spacing:0.5px; text-shadow:0 2px 4px rgba(0,0,0,0.5);">From Zero to Professional</p>
