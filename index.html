@@ -20,9 +20,22 @@ h1{font-size:30px;margin:12px 0 5px 0;letter-spacing:1px;}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Amiri:wght@700&family=Cairo:wght@900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Aref+Ruqaa:wght@700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+@keyframes flagFlutter{0%,100%{transform:rotate(-3deg) scale(1);}50%{transform:rotate(3deg) scale(1.05);}}
+@keyframes logoMove{0%,100%{transform:translateX(0) rotate(0deg);}25%{transform:translateX(-12px) rotate(-3deg);}75%{transform:translateX(12px) rotate(3deg);}}
+.flag{width:64px;height:42px;border-radius:6px;box-shadow:0 4px 10px rgba(0,0,0,0.4);animation:flagFlutter 1.8s ease-in-out infinite;border:2px solid #fff;}
+.logo-move{animation:logoMove 4s ease-in-out infinite;}
+.flags-row{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:20px;flex-wrap:wrap;}
+@media(max-width:500px){.flag{width:52px;height:34px;}}
+</style>
 </head>
 <body>
-<img src="assets/images/logo.png" class="logo" alt="Logo">
+<div class="flags-row">
+  <img src="https://flagcdn.com/w160/eg.png" class="flag" alt="Egypt" title="Egypt - مصر">
+  <img src="assets/images/logo.png" class="logo logo-move" alt="Logo">
+  <img src="https://flagcdn.com/w160/gb-eng.png" class="flag" style="animation-delay:0.3s;" alt="England" title="England - انجلترا">
+  <img src="https://flagcdn.com/w160/us.png" class="flag" style="animation-delay:0.6s;" alt="USA" title="USA - امريكا">
+</div>
 <h1 style="font-family:'Algerian', 'Pirata One', serif; font-size:clamp(36px, 10vw, 64px) !important; font-weight:400; line-height:1.15; margin:15px 0 5px 0; text-align:center; background:linear-gradient(180deg,#fffbe6 0%, #fef3c7 15%, #fde68a 30%, #f59e0b 50%, #d97706 65%, #92400e 80%, #fde68a 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 2px 0 #7c2d12) drop-shadow(0 4px 0 #451a03) drop-shadow(0 8px 15px rgba(0,0,0,0.6)); letter-spacing:1px;">MR. YASSER NOFAL<br>ENGLISH ACADEMY</h1>
   <h2 style="font-family:'KacstTitleL','Aref Ruqaa','Amiri',serif; font-size:clamp(34px, 10vw, 56px); font-weight:700; color:#fff; margin:8px 0; text-align:center; line-height:1.4; text-shadow:0 3px 0 #b45309, 0 6px 0 #92400e, 0 10px 22px rgba(0,0,0,0.6);">أكاديمية مستر ياسر نوفل</h2>
   <p style="font-family:'Chessmaster7000','Algerian',serif; font-size:clamp(16px, 4.5vw, 22px); color:#fff; font-weight:700; margin:5px 0 15px 0; text-align:center; letter-spacing:0.5px; text-shadow:0 2px 4px rgba(0,0,0,0.5);">From Zero to Professional</p>
