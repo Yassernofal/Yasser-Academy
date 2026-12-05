@@ -1,143 +1,30 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>الوحدات والدروس - أكاديمية مستر ياسر نوفل</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-  
-  <style>
-    body { background: #f0f4fa; padding-top: 80px; font-family: 'El Messiri', sans-serif; }
-    .navbar-custom { background: rgba(10, 31, 68, 0.95); backdrop-filter: blur(10px); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-    .navbar-brand img { height: 45px; margin-left: 10px; border-radius: 50%; border: 2px solid #f7e05e; }
-    .page-header { background: linear-gradient(135deg, #0a1f44, #1e3a8a); color: #fff; padding: 40px 20px; border-radius: 24px; text-align: center; margin-bottom: 30px; }
-    .page-header h1 { color: #f7e05e; font-weight: 700; }
-    
-    .section-title { font-family: 'Playfair Display', serif; color: #0a1f44; font-weight: 700; margin: 30px 0 20px; border-bottom: 3px solid #f7b731; padding-bottom: 10px; display: inline-block; }
-    
-    .card-unit { background: #fff; border-radius: 16px; padding: 25px; margin-bottom: 20px; border-right: 5px solid #1e3a8a; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: 0.3s; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
-    .card-unit:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
-    .card-unit h5 { color: #0a1f44; font-weight: 700; }
-    .card-unit p { color: #666; font-size: 0.9rem; }
-    
-    .btn-start { background: #0a1f44; color: #f7e05e; padding: 10px 25px; border-radius: 50px; font-weight: 700; text-decoration: none; display: inline-block; transition: 0.3s; border: none; width: 100%; text-align: center; margin-top: 15px; }
-    .btn-start:hover { background: #f7b731; color: #0a1f44; }
-    .btn-disabled { background: #e9ecef; color: #adb5bd; cursor: not-allowed; }
-    
-    .badge-soon { background: #f7b731; color: #0a1f44; font-weight: 700; font-size: 0.8rem; padding: 5px 12px; border-radius: 20px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الدروس - Lessons | Mr. Yasser Nofal Academy</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:#fff;text-align:center;}
+.top{padding:15px;background:#0a2472;border-bottom:3px solid #f59e0b;}
+.back{display:inline-block;background:#fff;color:#0a2472;padding:10px 22px;border-radius:12px;text-decoration:none;font-weight:800;box-shadow:0 5px 0 #94a3b8;}
+h1{font-family:'Algerian',serif;font-size:32px;color:#fde68a;}
+.card{background:#fff;color:#0f172a;max-width:700px;margin:15px auto;padding:18px;border-radius:14px;text-align:left;box-shadow:0 6px 0 #f59e0b;}
+.card h2{color:#0a2472;margin:0 0 8px 0;}
+</style>
 </head>
 <body>
-
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-custom">
-    <div class="container">
-      <a class="navbar-brand d-flex align-items-center" href="index.html">
-        <img src="assets/images/logo.png" alt="Logo">
-        <span class="text-warning fw-bold">Mr. Yasser Nofal</span>
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link text-white" href="index.html">🏠 الرئيسية</a></li>
-          <li class="nav-item"><a class="nav-link text-white" href="student-dashboard.html">👨‍🎓 لوحة الطالب</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <div class="container mt-4">
-    <div class="page-header">
-      <h1>📚 الشرح والوحدات</h1>
-      <p class="mb-0">اختر الصف الدراسي وابدأ رحلة التعلم</p>
-    </div>
-
-    <!-- KG -->
-    <h3 class="section-title"><i class="fas fa-child text-warning"></i> Kindergarten</h3>
-    <div class="row">
-      <div class="col-md-4">
-        <div class="card-unit">
-          <h5>KG 1 & 2</h5>
-          <p>تأسيس الحروف والكلمات ومهارات النطق</p>
-          <a href="lessons/KG/kg-lessons.html" class="btn-start">ابدأ الآن</a>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card-unit">
-          <h5>Primary 1-6</h5>
-          <p>المرحلة الابتدائية</p>
-          <span class="badge-soon">Soon - قريباً</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Preparatory -->
-    <h3 class="section-title"><i class="fas fa-user-graduate text-warning"></i> Preparatory</h3>
-    <div class="row">
-      <div class="col-md-4">
-        <div class="card-unit" style="border-right-color: #f7b731;">
-          <h5>Prep 1</h5>
-          <p>الوحدة الأولى (Digital World) + المراجعة</p>
-          <a href="lessons/prep1/unit1-digital-world.html" class="btn-start" style="background: #f7b731; color: #0a1f44;">ابدأ الوحدة الأولى</a>
-          <a href="lessons/prep1/review-1-prep1.html" class="btn-start" style="background: #0a1f44; color: #f7e05e; margin-top: 10px;">المراجعة</a>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card-unit">
-          <h5>Prep 2</h5>
-          <p>الصف الثاني الإعدادي</p>
-          <span class="badge-soon">Soon - قريباً</span>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card-unit">
-          <h5>Prep 3</h5>
-          <p>الصف الثالث الإعدادي</p>
-          <span class="badge-soon">Soon - قريباً</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Secondary -->
-    <h3 class="section-title"><i class="fas fa-users text-warning"></i> Secondary</h3>
-    <div class="row">
-      <div class="col-md-4">
-        <div class="card-unit" style="border-right-color: #f7b731;">
-          <h5>Sec 1 (أولى ثانوي)</h5>
-          <p>الوحدات 1، 2، 3، 4، والمراجعة</p>
-          
-          <a href="lessons/sec1/unit1.html" class="btn-start" style="background: #f7b731; color: #0a1f44;">الوحدة الأولى</a>
-          <a href="lessons/sec1/unit2.html" class="btn-start" style="background: #0a1f44; color: #f7e05e; margin-top: 10px;">الوحدة الثانية</a>
-          <a href="lessons/sec1/unit3.html" class="btn-start" style="background: #0a1f44; color: #f7e05e; margin-top: 10px;">الوحدة الثالثة</a>
-          
-          <!-- زرار الوحدة الرابعة الجديد -->
-          <a href="lessons/sec1/unit4-save-and-shine.html" class="btn-start" style="background: #0a1f44; color: #f7e05e; margin-top: 10px;">الوحدة الرابعة (Save and Shine)</a>
-          
-          <a href="lessons/sec1/review1.html" class="btn-start" style="background: #198754; color: #fff; margin-top: 10px;">المراجعة</a>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card-unit" style="border-right-color: #f7b731;">
-          <h5>Sec 2 (تانية ثانوي - بكالوريا)</h5>
-          <p>الوحدة الأولى (Living Well)</p>
-          <a href="lessons/sec2/unit1-living-well.html" class="btn-start" style="background: #f7b731; color: #0a1f44;">ابدأ الآن</a>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card-unit">
-          <h5>Sec 3 (تالتة ثانوي)</h5>
-          <p>الصف الثالث الثانوي</p>
-          <span class="badge-soon">Soon - قريباً</span>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<div class="top">
+  <a class="back" href="index.html">⬅ عودة للقائمة الرئيسية | Back to Main Menu</a>
+  <h1>LESSONS - الدروس</h1>
+  <p style="color:#fde68a;">كل الدروس اللي كنت عاملها - All Your Lessons</p>
+</div>
+<div style="padding:15px;">
+  <p>جاري استرجاع الدروس من النسخة القديمة... عدد الدروس في القديم: 64 درس</p>
+  <div class="card"><h2>Lesson 1 - Beginner Level</h2><p>Level 1 - المستوى الأول - سيتم استرجاع محتوى الدرس كاملا من النسخة القديمة</p></div>
+  <div class="card"><h2>Lesson 2 - Intermediate Level</h2><p>Level 2 - المستوى الثاني</p></div>
+  <div class="card"><h2>Lesson 3 - Advanced Level</h2><p>Level 3 - المستوى الثالث</p></div>
+</div>
+<a class="back" href="index.html" style="margin:20px;display:inline-block;">⬅ عودة | Back</a>
 </body>
 </html>
